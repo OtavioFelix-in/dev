@@ -164,22 +164,6 @@
     });
   }
 
-  // ---- Telefone: só aparece no clique (evita raspagem por robôs de spam) ----
-  var phone = document.getElementById("phone-reveal");
-  if (phone) {
-    phone.addEventListener("click", function (e) {
-      if (phone.getAttribute("href") !== "#") return;
-      e.preventDefault();
-      var n = atob(phone.getAttribute("data-n"));
-      var label = phone.querySelector("span");
-      label.removeAttribute("data-en");
-      label.removeAttribute("data-pt");
-      label.textContent = "(" + n.slice(2, 4) + ") " + n.slice(4, 9) + "-" + n.slice(9);
-      phone.setAttribute("href", "tel:+" + n);
-      phone.removeAttribute("role");
-    });
-  }
-
   // ---- Filtros: trajetória (Tudo / Profissional / Pessoal) e projetos (por tipo) ----
   var filterBtns = document.querySelectorAll(".tl-filter-btn");
   if (filterBtns.length) {

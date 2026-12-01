@@ -54,7 +54,7 @@ The projects are built with AI (Claude Code and Google AI Studio). The site does
 | **Projects** | every project with a cover, a filter by type (apps, learning sites, AI tools, university) and the building method |
 | **One page per project** | Prumo, Commit English, Meu Bolso, Studify, Off Pilot, Mentes do Software and BolsoEstágio: the idea, what it does, how it works inside and how it was made |
 | **Qualifications** | courses and certificates, with institution, hours and the PDF of each one |
-| **Contact** | email, phone, LinkedIn, GitHub and resume as PDF (Portuguese and English) |
+| **Contact** | email, LinkedIn, GitHub and resume as PDF (Portuguese and English) |
 
 ## Each project's universe
 

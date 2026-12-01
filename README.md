@@ -52,7 +52,7 @@ Os projetos são feitos com IA (Claude Code e Google AI Studio). O site não diz
 | **Projetos** | todos os projetos com capa, filtro por tipo (apps, sites que ensinam, ferramentas com IA, faculdade) e o método de construção |
 | **Uma página por projeto** | Prumo, Commit English, Meu Bolso, Studify, Off Pilot, Mentes do Software e BolsoEstágio: a ideia, o que faz, como funciona por dentro e como foi feito |
 | **Qualificações** | cursos e certificados, com instituição, carga horária e o PDF de cada um |
-| **Contato** | e-mail, telefone, LinkedIn, GitHub e currículo em PDF (português e inglês) |
+| **Contato** | e-mail, LinkedIn, GitHub e currículo em PDF (português e inglês) |
 
 ## O universo de cada projeto
 
