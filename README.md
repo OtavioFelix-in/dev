@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme/banner.svg" alt="Otávio Felix da Silva — Desenvolvedor Full Stack. Banco de Dados, Análise de Sistemas e Automação. PHP, Oracle, SQL e JavaScript." width="100%">
+<img src="assets/readme/banner.svg" alt="Otávio Felix da Silva. Ideias que viram projeto no ar: apps, sites que ensinam e ferramentas com IA." width="100%">
 
 <br>
 
@@ -12,7 +12,7 @@
 
 # site
 
-**Portfólio e currículo vivo de Otávio Felix da Silva.**<br>HTML, CSS e JavaScript puros. Sem framework, sem build.
+**Vitrine pessoal de Otávio Felix da Silva: projetos, ideias e como falar comigo.**<br>HTML, CSS e JavaScript puros. Sem framework, sem build.
 
 <br>
 
@@ -26,7 +26,7 @@
 <br>
 <br>
 
-[Início](https://otaviofelix-in.github.io/site/) &nbsp;·&nbsp; [Sobre](https://otaviofelix-in.github.io/site/sobre.html) &nbsp;·&nbsp; [Trajetória](https://otaviofelix-in.github.io/site/trajetoria.html) &nbsp;·&nbsp; [Projetos](https://otaviofelix-in.github.io/site/projetos.html) &nbsp;·&nbsp; [Qualificações](https://otaviofelix-in.github.io/site/skills.html) &nbsp;·&nbsp; [Contato](https://otaviofelix-in.github.io/site/contato.html)
+[Início](https://otaviofelix-in.github.io/site/) &nbsp;·&nbsp; [Projetos](https://otaviofelix-in.github.io/site/projetos.html) &nbsp;·&nbsp; [Qualificações](https://otaviofelix-in.github.io/site/skills.html) &nbsp;·&nbsp; [Contato](https://otaviofelix-in.github.io/site/contato.html)
 
 <br>
 
@@ -40,70 +40,111 @@
 
 ## Por que existe
 
-Um link só para colar no LinkedIn, no currículo e no GitHub: **quem eu sou, o que já construí e como falar comigo**, sempre atualizado, sem precisar reenviar PDF. O próprio site também é um projeto, então o código fica aberto aqui.
+Uma vitrine em um link só, para colar no LinkedIn, no currículo e no GitHub: **o que eu penso, o que já coloquei no ar e como falar comigo** para conversar ou construir algo junto. Cada projeto tem a sua página, com a ideia, o que ele faz e como funciona por dentro.
+
+Os projetos são feitos com IA (Claude Code e Google AI Studio). O site não diz que eu escrevi o código: mostra a ideia, as decisões, os testes e a publicação, que são a minha parte.
 
 ## Páginas
 
 | Página | O que tem |
 |---|---|
-| **Início** | apresentação, o que faço agora, projetos em destaque, stack, vídeo de 30 segundos e três marcos da trajetória |
-| **Sobre** | quem sou, números reais (arquivo reestruturado, alcance, cursos), formação, idiomas e base técnica |
-| **Trajetória** | linha do tempo de 2022 até hoje, com filtro entre marcos **profissionais** e **pessoais** |
-| **Projetos** | sistemas internos na AgRoss, sistema de pronto socorro, Meu Bolso e Studify, com link para o código |
-| **Qualificações** | stack por área e certificados, com instituição, carga horária e o PDF de cada um |
-| **Contato** | e-mail, LinkedIn, GitHub e currículo em PDF (português e inglês) |
+| **Início** | apresentação, os projetos em destaque com capa animada, a experiência e o convite para conversar |
+| **Projetos** | todos os projetos com capa, filtro por tipo (apps, sites que ensinam, ferramentas com IA, faculdade) e o método de construção |
+| **Uma página por projeto** | Prumo, Commit English, Meu Bolso, Studify, Off Pilot, Mentes do Software e BolsoEstágio: a ideia, o que faz, como funciona por dentro e como foi feito |
+| **Qualificações** | cursos e certificados, com instituição, carga horária e o PDF de cada um |
+| **Contato** | e-mail, telefone, LinkedIn, GitHub e currículo em PDF (português e inglês) |
+
+## O universo de cada projeto
+
+Ao abrir a página de um projeto, o site veste a identidade dele: as **cores**, as **fontes**, o formato dos cantos e um detalhe de marca, todos tirados do próprio projeto. Cada tema tem versão clara e escura.
+
+| Projeto | O que muda |
+|---|---|
+| Prumo | papel milimetrado, tinta azul e fonte de livro |
+| Commit English | tinta marrom, vermelho de correção e a vinheta do diff |
+| Meu Bolso | preto com verde, no escuro desde a entrada |
+| Studify | caderno pautado, azul-tinta e margem vermelha |
+| Mentes do Software | revista, filete duplo e o selo da edição |
+| BolsoEstágio | verde de planilha e números em fonte de código |
+| Off Pilot | verde-escuro de painel, âmbar e o interruptor "piloto automático" |
+
+Os temas ficam em `css/projeto-temas.css`.
 
 ## Detalhes de construção
 
 - **Português e inglês.** O botão troca o texto da página, o título da aba e a descrição para busca.
-- **Tema claro e escuro**, os dois na mesma marca; a escolha fica lembrada no navegador.
-- **Acessível.** Contraste AA conferido nos dois temas, foco visível, navegação por teclado, link "pular para o conteúdo" e respeito a `prefers-reduced-motion`.
+- **Tema claro e escuro**, a escolha fica lembrada no navegador. Meu Bolso e Off Pilot abrem no escuro quando ainda não há escolha.
+- **Capas em vídeo.** Cada projeto tem um vídeo curto, mudo e em loop. Ele só carrega e toca enquanto aparece na tela, e com "reduzir movimento" ligado fica a imagem parada.
+- **Sem pedir nada ao Google.** As fontes são servidas pelo próprio site (`assets/fontes/`, licença SIL OFL). O site não usa cookies, analytics nem formulários.
+- **Acessível.** Contraste conferido nos dois temas, foco visível, navegação por teclado, link "pular para o conteúdo" e respeito a `prefers-reduced-motion`.
 - **Funciona sem JavaScript.** O conteúdo aparece mesmo se o script falhar.
-- **Vídeo sob demanda.** O iframe do YouTube (`youtube-nocookie`) só carrega no clique.
 - **Preview ao compartilhar.** Tags Open Graph com URLs absolutas e dados estruturados (JSON-LD).
-- **Telefone sob clique**, para não ficar exposto a robôs de spam.
-- **Responsivo.** Verificado de 360 a 1280&nbsp;px, sem rolagem horizontal.
+- **Responsivo.** Verificado em tela de celular (390&nbsp;px) e de computador, sem rolagem horizontal.
 
 ## Design
 
-Uma marca só, nos dois temas: bege e marrom, com **um** acento. Hierarquia por peso e espaço, não por enfeite; escala de espaçamento de 4&nbsp;px; nenhum número ou depoimento inventado.
+Uma marca só no site: bege e marrom, com **um** acento. Hierarquia por peso e espaço, não por enfeite; nenhum número ou depoimento inventado.
 
 | | Claro | Escuro |
 |---|---|---|
 | Fundo | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-ffffff?style=flat-square) `#ffffff` | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-15110d?style=flat-square) `#15110d` |
 | Texto | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-1c1712?style=flat-square) `#1c1712` | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-f4ede3?style=flat-square) `#f4ede3` |
 | Acento | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-9a5b28?style=flat-square) `#9a5b28` | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-e0a36a?style=flat-square) `#e0a36a` |
-| Banco de dados | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-0b6079?style=flat-square) `#0b6079` | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-8fcfdc?style=flat-square) `#8fcfdc` |
 
-**Tipografia:** [Fraunces](https://fonts.google.com/specimen/Fraunces) nos títulos e [Inter](https://fonts.google.com/specimen/Inter) no corpo. O azul-petróleo é reservado a tudo que é banco de dados (SQL, PL/SQL, Oracle).
+**Tipografia:** [Fraunces](https://fonts.google.com/specimen/Fraunces) nos títulos e [Inter](https://fonts.google.com/specimen/Inter) no corpo. As páginas de projeto trazem as fontes do próprio projeto.
 
 ## Estrutura
 
 ```text
 site/
-├── index.html           início
-├── sobre.html
-├── trajetoria.html
-├── projetos.html
-├── skills.html          qualificações
+├── index.html             início
+├── projetos.html          lista de projetos (gerada)
+├── projetos/<projeto>.html  uma página por projeto (geradas)
+├── skills.html            qualificações
 ├── contato.html
-├── css/style.css        tokens (claro/escuro), componentes, responsivo
-├── js/main.js           tema, idioma, menu, vídeo, filtro, revelar ao rolar
-└── assets/              foto, favicon, currículos e certificados em PDF
+├── css/
+│   ├── style.css            tokens (claro/escuro), componentes, responsivo
+│   ├── projeto-temas.css    o tema de cada projeto
+│   ├── fontes.css           fontes do site
+│   └── fontes-projetos.css  fontes dos temas de projeto
+├── js/main.js             tema, idioma, menu, filtros, capas em vídeo
+├── assets/
+│   ├── projetos/            capas (imagem e vídeo) de cada projeto
+│   ├── fontes/              fontes em woff2 e as licenças
+│   └── ...                  foto, favicon, currículos e certificados em PDF
+└── ferramentas/           scripts de apoio (não fazem parte do site)
 ```
+
+## Como editar um projeto
+
+Os textos de cada projeto (ideia, o que faz, como funciona por dentro, em português e inglês) ficam em `ferramentas/projetos.mjs`. As páginas são geradas a partir dele:
+
+```bash
+node ferramentas/gerar-projetos.mjs
+```
+
+Isso reescreve `projetos.html`, as páginas de `projetos/` e a lista de projetos da página inicial. Para adicionar um projeto, copie um bloco do arquivo, preencha e rode o comando.
+
+Os outros scripts de `ferramentas/` (precisam de Python com Playwright, Pillow e imageio-ffmpeg):
+
+| Script | Para quê |
+|---|---|
+| `gravar-quadros.py` | grava as capas em vídeo, quadro a quadro, em 1920x1200 |
+| `gravar-capas.py` | grava a capa do Prumo, que roda em tempo real |
+| `fotografar-capas.py`, `fotografar-prumo.py`, `fotografar-commit-english.py` | refazem as imagens fixas das capas |
+| `baixar-fontes.py` | baixa as fontes e gera o CSS delas |
+| `gerar-preview.py` | refaz a imagem de prévia deste README |
 
 ## Rodando localmente
 
 Não há build nem dependências. Qualquer servidor estático serve:
 
 ```bash
-git clone https://github.com/OtavioFelix-in/site.git
-cd site
+git clone https://github.com/OtavioFelix-in/site-pessoal.git
+cd site-pessoal
 python -m http.server 8000
 # abra http://localhost:8000
 ```
-
-Abrir o `index.html` direto no navegador também funciona; a única diferença é que o vídeo abre no YouTube em vez de ficar embutido (o YouTube recusa embed sem origem `http`).
 
 ## Publicação
 
