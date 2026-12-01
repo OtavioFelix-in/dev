@@ -1074,3 +1074,96 @@ main { overflow-x: clip; }
 @media (max-width: 760px) {
   .stack-list > div { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* ============ Projetos: grade com capa, filtro e páginas de projeto (2026-11-30) ============ */
+.pfilter { margin: 0 0 36px; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.pcard[hidden] { display: none; }
+.pcard {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.pcard:hover { border-color: var(--accent-dim); transform: translateY(-5px); box-shadow: 0 18px 36px -18px color-mix(in srgb, var(--accent) 55%, transparent); }
+.pcard-cover { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-elev-2); border-bottom: 1px solid var(--border); }
+.pcard-cover img, .pcard-cover video { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 0.4s ease; }
+.pcard:hover .pcard-cover img, .pcard:hover .pcard-cover video { transform: scale(1.03); }
+.pcard-body { display: flex; flex-direction: column; gap: 12px; padding: 22px; flex: 1; }
+.pcard-plain .pcard-body { padding: 24px; }
+.pcard-plain .card-icon { margin-bottom: 4px; }
+.pcard-body h3 { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; margin: 0; }
+.pcard-body h3 a { color: var(--text); text-decoration: none; }
+.pcard-body h3 a:hover { color: var(--accent); }
+.pcard-body p { margin: 0; color: var(--text-dim); font-size: 0.92rem; }
+.pcard-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pcard-meta .card-status { margin-bottom: 0; }
+.pcard-cat { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-dimmer); }
+.pcard-more { margin-top: auto; padding-top: 4px; }
+
+/* Método: quatro passos */
+.steps { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.steps li { padding-top: 18px; border-top: 2px solid var(--accent); }
+.steps-n { display: block; margin-bottom: 8px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); }
+.steps h3 { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; margin: 0 0 8px; }
+.steps p { margin: 0; color: var(--text-dim); font-size: 0.95rem; }
+
+/* Página de um projeto */
+.case { max-width: var(--maxw); margin: 0 auto; }
+.case .section { padding-block: 40px; }
+.case-head { padding-bottom: 8px; }
+.case-back { display: inline-block; margin-bottom: 20px; color: var(--text-dim); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+.case-back:hover { color: var(--accent); }
+.case-title { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; margin: 14px 0 16px; }
+.case-lead { color: var(--text-dim); font-size: 1.1rem; max-width: 62ch; margin: 0 0 28px; }
+.case-cover, .case-shot { margin: 0; padding: 0 24px; }
+.case-cover img, .case-cover video, .case-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev-2); }
+.case-shot { margin-top: 24px; }
+.case-shot figcaption { margin-top: 10px; color: var(--text-dimmer); font-size: 0.88rem; }
+.case-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 56px; align-items: start; }
+.case-h { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; margin: 0 0 14px; }
+.case-main .case-h:not(:first-child) { margin-top: 36px; }
+.case-main p { color: var(--text-dim); max-width: 64ch; margin: 0 0 14px; }
+.case-list { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--text-dim); max-width: 64ch; }
+.case-list li::marker { color: var(--accent); }
+.case-side { padding: 22px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); position: sticky; top: 84px; }
+.case-side-h { margin: 0 0 10px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dimmer); }
+.case-side .card-tags { margin-bottom: 22px; }
+.case-side p { margin: 0; color: var(--text-dim); font-size: 0.92rem; }
+.case-parts { margin: 0; border-top: 1px solid var(--border); }
+.case-parts > div { display: grid; grid-template-columns: minmax(150px, 260px) 1fr; gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.case-parts dt code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 3px; }
+.case-parts dd { margin: 0; color: var(--text-dim); }
+.case-callout { margin: 28px 0 0; padding: 18px 20px; border-left: 3px solid var(--accent); background: var(--bg-elev); border-radius: 0 var(--radius) var(--radius) 0; color: var(--text); max-width: 72ch; }
+
+@media (max-width: 900px) {
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .case-grid { grid-template-columns: 1fr; gap: 28px; }
+  .case-side { position: static; }
+}
+@media (max-width: 760px) {
+  .pgrid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .case-cover, .case-shot { padding: 0 16px; }
+  .case-parts > div { grid-template-columns: 1fr; gap: 6px; }
+    }
+.case-head .hero-actions { justify-content: flex-start; }
+
+/* Início: faixa de trabalho e textos de apoio */
+.home-lead { color: var(--text-dim); max-width: 64ch; margin: 0 0 14px; }
+.home-work { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 26px 28px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); }
+.home-work h3 { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; margin: 0 0 6px; }
+.home-work p { margin: 0; color: var(--text-dim); max-width: 64ch; }
+@media (max-width: 760px) { .home-work { grid-template-columns: 1fr; } }
+
+.home-work-solo { grid-template-columns: 1fr; }
+
+.capa-video { display: block; background: var(--bg-elev-2); }
+.case-cover video { width: 100%; height: auto; }
+
+/* O brilho atrás da foto não pode ser cortado onde o topo termina (o overflow lateral já é contido em main) */
+.hero { overflow: visible; }
+.hero::before { top: -4%; }

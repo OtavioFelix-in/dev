@@ -10,3 +10,6 @@ assets/ChatGPT Image*.png
 
 # Plano interno do site (tem anotações pessoais): fica só no computador
 /PLANO-DO-SITE.md
+
+# Configuração local do Claude Code
+/.claude/

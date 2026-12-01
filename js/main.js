@@ -180,7 +180,7 @@
     });
   }
 
-  // ---- Trajetória: filtro Tudo / Profissional / Pessoal ----
+  // ---- Filtros: trajetória (Tudo / Profissional / Pessoal) e projetos (por tipo) ----
   var filterBtns = document.querySelectorAll(".tl-filter-btn");
   if (filterBtns.length) {
     filterBtns.forEach(function (btn) {
@@ -194,8 +194,28 @@
         document.querySelectorAll(".tl-item").forEach(function (item) {
           item.hidden = f !== "all" && !item.classList.contains(f);
         });
+        document.querySelectorAll(".pcard").forEach(function (card) {
+          card.hidden = f !== "all" && card.getAttribute("data-cat") !== f;
+        });
       });
     });
+  }
+
+  // ---- Capas em vídeo: tocam só enquanto estão na tela (e não com "reduzir movimento") ----
+  var capas = document.querySelectorAll("video.capa-video");
+  if (capas.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var capaObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var v = entry.target;
+        if (entry.isIntersecting) {
+          var tocando = v.play();
+          if (tocando && tocando.catch) tocando.catch(function () {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.25 });
+    capas.forEach(function (v) { capaObs.observe(v); });
   }
 
   // ---- Ano no rodapé ----

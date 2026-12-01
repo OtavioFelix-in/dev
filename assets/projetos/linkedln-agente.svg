@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" width="1280" height="600" role="img" aria-labelledby="t d">
+  <title id="t">linkedln-agente</title>
+  <desc id="d">Mascote laranja segurando um livro azul-marinho com o símbolo do Linkedln. Ao lado, o título linkedln-agente e a frase: 14 skills que trabalham juntas como um social media pessoal.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#16294A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#2F7BFF" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#2F7BFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#7FA6E8" opacity=".14"/>
+    </pattern>
+    <path id="star" d="M0 -14 L3.4 -3.4 L14 0 L3.4 3.4 L0 14 L-3.4 3.4 L-14 0 L-3.4 -3.4 Z"/>
+  </defs>
+
+  <style>
+    text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+    .bob{animation:bob 3.4s ease-in-out infinite}
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    .shadow{transform-box:fill-box;transform-origin:center;animation:shadow 3.4s ease-in-out infinite}
+    @keyframes shadow{0%,100%{transform:scaleX(1);opacity:.32}50%{transform:scaleX(.82);opacity:.2}}
+    .blink{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+    @keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+    .tilt{transform-box:fill-box;transform-origin:50% 100%;animation:tilt 4.2s ease-in-out infinite}
+    @keyframes tilt{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+    .halo{animation:pulse 2.6s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:.25}50%{opacity:.85}}
+    .tw{transform-box:fill-box;transform-origin:center;opacity:0;animation:tw 2.8s ease-in-out infinite}
+    @keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+    .in{opacity:0;animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+    @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .page{transform-box:fill-box;transform-origin:left center;animation:page 4.2s ease-in-out infinite}
+    @keyframes page{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.7)}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}.in{opacity:1!important}.tw{opacity:.8!important}}
+  </style>
+
+  <!-- fundo -->
+  <rect width="1280" height="600" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="600" rx="28" fill="url(#dots)"/>
+  <ellipse cx="330" cy="330" rx="330" ry="270" fill="url(#glow)" class="halo"/>
+
+  <!-- brilhos -->
+  <g fill="#9CC3FF">
+    <g transform="translate(110 140)"><use href="#star" class="tw" style="animation-delay:0s"/></g>
+    <g transform="translate(580 120)"><use href="#star" class="tw" style="animation-delay:.7s"/></g>
+    <g transform="translate(600 430)"><use href="#star" class="tw" style="animation-delay:1.4s"/></g>
+    <g transform="translate(70 450)"><use href="#star" class="tw" style="animation-delay:2.1s"/></g>
+    <g transform="translate(300 90)"><use href="#star" class="tw" style="animation-delay:.35s"/></g>
+    <g transform="translate(560 270)"><use href="#star" class="tw" style="animation-delay:1.9s"/></g>
+  </g>
+
+  <!-- sombra -->
+  <ellipse class="shadow" cx="337" cy="470" rx="150" ry="14" fill="#000"/>
+
+  <!-- mascote -->
+  <g transform="translate(150 66) scale(1.25)">
+    <g class="bob">
+      <!-- pernas -->
+      <g fill="#C2593A">
+        <rect x="48" y="252" width="34" height="62" rx="9"/>
+        <rect x="100" y="252" width="34" height="62" rx="9"/>
+        <rect x="166" y="252" width="34" height="62" rx="9"/>
+        <rect x="218" y="252" width="34" height="62" rx="9"/>
+      </g>
+      <!-- corpo -->
+      <rect x="30" y="96" width="240" height="170" rx="20" fill="#D97757"/>
+      <rect x="30" y="96" width="240" height="26" rx="13" fill="#E88A69" opacity=".55"/>
+      <!-- olhos -->
+      <g fill="#1B120F">
+        <rect class="blink" x="88" y="140" width="26" height="50" rx="7"/>
+        <rect class="blink" x="186" y="140" width="26" height="50" rx="7"/>
+      </g>
+      <!-- livro -->
+      <g class="tilt">
+        <rect x="70" y="186" width="164" height="112" rx="10" fill="#0A1A33" transform="translate(4 5)" opacity=".22"/>
+        <rect x="84" y="180" width="140" height="108" rx="9" fill="#F4F1E8"/>
+        <rect class="page" x="218" y="184" width="12" height="100" rx="3" fill="#E4DFD0"/>
+        <rect x="74" y="176" width="140" height="108" rx="9" fill="#14315C" stroke="#2F5A99" stroke-width="3"/>
+        <rect x="74" y="176" width="16" height="108" rx="6" fill="#0E2347"/>
+        <!-- fita -->
+        <path d="M188 284 v22 l8 -7 8 7 v-22 z" fill="#F2B544"/>
+        <!-- símbolo do Linkedln -->
+        <rect x="104" y="196" width="72" height="72" rx="13" fill="#0A66C2"/>
+        <circle cx="123" cy="214" r="5.6" fill="#fff"/>
+        <rect x="117.5" y="224" width="11" height="31" rx="2" fill="#fff"/>
+        <path d="M136 224 h10.5 v4.6 c2.2 -3.4 5.7 -5.4 10.4 -5.4 c8.3 0 11.6 5.2 11.6 13.2 V255 h-11 v-16.6 c0 -3.6 -1.2 -5.8 -4.4 -5.8 c-3.4 0 -5.1 2.4 -5.1 5.8 V255 H136 z" fill="#fff"/>
+        <!-- linhas de texto da capa -->
+        <rect x="104" y="274" width="72" height="4" rx="2" fill="#5E85BD" opacity=".7"/>
+      </g>
+      <!-- braços segurando o livro -->
+      <path d="M36 170 Q 26 250 88 262" stroke="#D97757" stroke-width="28" fill="none" stroke-linecap="round"/>
+      <path d="M264 170 Q 274 250 212 262" stroke="#D97757" stroke-width="28" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- texto -->
+  <g>
+    <text class="in" x="690" y="196" font-size="20" font-weight="700" letter-spacing="5" fill="#7FB3FF" style="animation-delay:.2s">AGENTE PARA O LINKEDLN</text>
+    <text class="in" x="686" y="282" font-size="62" font-weight="800" fill="#FFFFFF" style="animation-delay:.45s"><tspan fill="#5AA9FF">linkedln</tspan>-agente</text>
+    <rect class="in" x="690" y="302" width="150" height="6" rx="3" fill="#F2B544" style="animation-delay:.7s"/>
+    <text class="in" x="690" y="362" font-size="27" fill="#D5DFF0" style="animation-delay:.9s">14 skills que trabalham juntas</text>
+    <text class="in" x="690" y="398" font-size="27" fill="#D5DFF0" style="animation-delay:1.05s">como um social media pessoal.</text>
+
+    <g class="in" style="animation-delay:1.3s">
+      <rect x="690" y="440" width="118" height="44" rx="22" fill="#1E3A66"/>
+      <text x="749" y="469" font-size="21" font-weight="700" text-anchor="middle" fill="#BFD7FF">PT + EN</text>
+    </g>
+    <g class="in" style="animation-delay:1.45s">
+      <rect x="820" y="440" width="168" height="44" rx="22" fill="#1E3A66"/>
+      <text x="904" y="469" font-size="21" font-weight="700" text-anchor="middle" fill="#BFD7FF">2 posts por dia</text>
+    </g>
+    <g class="in" style="animation-delay:1.6s">
+      <rect x="1000" y="440" width="214" height="44" rx="22" fill="#1E3A66"/>
+      <text x="1107" y="469" font-size="21" font-weight="700" text-anchor="middle" fill="#BFD7FF">você aprova tudo</text>
+    </g>
+    <text class="in" x="690" y="540" font-size="18" fill="#7F93B5" style="animation-delay:1.8s">para profissionais de tecnologia · skills de Claude Code · v1.0.0</text>
+  </g>
+</svg>
