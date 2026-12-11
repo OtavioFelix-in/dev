@@ -26,11 +26,11 @@
 <br>
 <br>
 
-[Home](https://otaviofelix-in.github.io/dev/) &nbsp;·&nbsp; [Projects](https://otaviofelix-in.github.io/dev/projetos.html) &nbsp;·&nbsp; [Qualifications](https://otaviofelix-in.github.io/dev/skills.html) &nbsp;·&nbsp; [Contact](https://otaviofelix-in.github.io/dev/contato.html)
+[Home](https://otaviofelix-in.github.io/dev/) &nbsp;·&nbsp; [Projects](https://otaviofelix-in.github.io/dev/projetos.html) &nbsp;·&nbsp; [Contact](https://otaviofelix-in.github.io/dev/contato.html) &nbsp;·&nbsp; [Career](https://otaviofelix-in.github.io/carreira/)
 
 <br>
 
-<img src="assets/readme/preview-en.jpg" alt="The site on three screens: light theme on desktop, dark theme on desktop and the mobile version." width="100%">
+<img src="assets/readme/preview-en.jpg" alt="The site on three screens: the home page and the projects page on desktop, and the home page on mobile." width="100%">
 
 </div>
 
@@ -42,6 +42,8 @@
 
 A showcase behind a single link, to paste into LinkedIn, the resume and GitHub: **what I think, what I've put online and how to reach me** to talk or build something together. Each project has its own page, with the idea, what it does and how it works inside.
 
+My path (experience, qualifications and events) lives on the sister site, [carreira](https://github.com/OtavioFelix-in/carreira).
+
 The projects are built with AI (Claude Code) and also by coding. The site shows the idea, the decisions, the testing and the publishing, which are my part.
 
 > The site opens in Portuguese. The **EN** button in the header switches the whole page to English.
@@ -50,36 +52,36 @@ The projects are built with AI (Claude Code) and also by coding. The site shows 
 
 | Page | What's in it |
 |---|---|
-| **Home** | introduction, featured projects with an animated cover, experience and an invitation to talk |
+| **Home** | introduction, featured projects with an animated cover and an invitation to talk |
 | **Projects** | every project with a cover, a filter by type (apps, learning sites, AI tools, university) and the ones without their own page (SCPTI, Emergency Room Care and Diagnóstico-PC, the latest) |
 | **One page per project** | Prumo, Commit English, Meu Bolso, Studify, Off Pilot, Mentes do Software and BolsoEstágio: the idea, what it does, how it works inside and how it was made |
-| **Qualifications** | courses and certificates, with institution, hours and the PDF of each one |
 | **Contact** | email, LinkedIn, GitHub and resume as PDF (Portuguese and English) |
+| **Career ↗** | a menu shortcut to the career site, in another repository |
 
 ## Each project's universe
 
-Opening a project page, the site puts on that project's identity: its **colors**, its **fonts**, the corner shape and a brand detail, all taken from the project itself. Every theme has a light and a dark version.
+Opening a project page, the site puts on that project's identity: its **colors**, its **fonts**, the corner shape and a brand detail, all taken from the project itself.
 
 | Project | What changes |
 |---|---|
 | Prumo | graph paper, blue ink and a book typeface |
 | Commit English | brown ink, correction red and the diff vignette |
-| Meu Bolso | black with green, dark from the start |
+| Meu Bolso | shades of green, the color of the app |
 | Studify | ruled notebook, ink blue and a red margin |
 | Mentes do Software | magazine, double rule and the edition seal |
 | BolsoEstágio | spreadsheet green and numbers in a code font |
 | Off Pilot | dark panel green, amber and the "autopilot" switch |
 
-The themes live in `css/temas/` (one file per project, plus `comum.css`).
+The themes live in `css/temas.css` (the shared rules and one block per project).
 
 ## Build details
 
 - **Portuguese and English.** The button switches the page text, the tab title and the search description.
-- **Light and dark theme**, the choice is remembered in the browser. Meu Bolso and Off Pilot open dark when there is no choice yet.
-- **JavaScript in modules.** Each feature (theme, language, menu, filters, covers) is a file in `js/`, wired together by `js/main.js`. Because it uses modules, the site needs a server to open (see "Running locally").
+- **Light theme.** The site has only the light theme; the dark one went to the [career site](https://github.com/OtavioFelix-in/carreira).
+- **JavaScript in modules.** Each feature (language, menu, filters, covers) is a file in `js/`, wired together by `js/main.js`. Because it uses modules, the site needs a server to open (see "Running locally").
 - **Video covers.** Each project has a short, muted, looping video. It only loads and plays while on screen, and with "reduce motion" on it stays a still image.
 - **Nothing is requested from Google.** Fonts are served by the site itself (`assets/fontes/`, SIL OFL license). The site uses no cookies, analytics or forms.
-- **Accessible.** Contrast checked in both themes, visible focus, keyboard navigation, a "skip to content" link and `prefers-reduced-motion` respected.
+- **Accessible.** Contrast checked, visible focus, keyboard navigation, a "skip to content" link and `prefers-reduced-motion` respected.
 - **Works without JavaScript.** Content shows even if the script fails.
 - **Share preview.** Open Graph tags with absolute URLs and structured data (JSON-LD).
 - **Responsive.** Checked on a phone screen (390&nbsp;px) and on desktop, with no horizontal scroll.
@@ -88,11 +90,11 @@ The themes live in `css/temas/` (one file per project, plus `comum.css`).
 
 One brand across the site: beige and brown, with **one** accent. Hierarchy through weight and space, not decoration; no invented numbers or testimonials.
 
-| | Light | Dark |
-|---|---|---|
-| Background | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-ffffff?style=flat-square) `#ffffff` | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-15110d?style=flat-square) `#15110d` |
-| Text | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-1c1712?style=flat-square) `#1c1712` | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-f4ede3?style=flat-square) `#f4ede3` |
-| Accent | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-9a5b28?style=flat-square) `#9a5b28` | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-e0a36a?style=flat-square) `#e0a36a` |
+| | Color |
+|---|---|
+| Background | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-ffffff?style=flat-square) `#ffffff` |
+| Text | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-1c1712?style=flat-square) `#1c1712` |
+| Accent | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-9a5b28?style=flat-square) `#9a5b28` |
 
 **Typography:** [Fraunces](https://fonts.google.com/specimen/Fraunces) for headings and [Inter](https://fonts.google.com/specimen/Inter) for body text. Project pages bring the project's own fonts.
 
@@ -102,29 +104,18 @@ One brand across the site: beige and brown, with **one** accent. Hierarchy throu
 dev/
 ├── index.html             home
 ├── projetos.html          project list (generated)
-├── projetos/<project>.html  one page per project (generated)
-├── skills.html            qualifications
-├── contato.html           contact
+├── projetos/<projeto>.html  one page per project (generated)
+├── contato.html
 ├── css/
-│   ├── tokens.css           colors, radius and widths (light and dark)
-│   ├── base.css             reset, page body, focus and page transition
-│   ├── cabecalho.css        header, menu and the theme and language buttons
-│   ├── apresentacao.css     the top of the home page
-│   ├── botoes.css           buttons
-│   ├── secoes.css           sections, headings and closing call to action
-│   ├── projetos.css         filter, cards and work strip
-│   ├── pagina-projeto.css   a project page
-│   ├── qualificacoes.css    course list
-│   ├── contato.css          contact
-│   ├── rodape.css           footer
-│   ├── temas/               each project's theme (one file per project + comum.css)
+│   ├── estilo.css           colors, base, header, top of the home page, buttons, sections, contact and footer
+│   ├── projetos.css         filter, cards and a project page
+│   ├── temas.css            each project's theme (shared rules and one block per project)
 │   ├── fontes.css           site fonts
 │   └── fontes-projetos.css  fonts of the project themes
 ├── js/                    one file per feature, wired together by main.js
 │   ├── main.js              entry point
-│   ├── armazenamento.js     remember theme and language in the browser
+│   ├── armazenamento.js     remember the language in the browser
 │   ├── transicao.js         fade between pages
-│   ├── tema.js              light and dark
 │   ├── idioma.js            Portuguese and English
 │   ├── menu.js              mobile menu
 │   ├── filtros.js           project filter
@@ -134,7 +125,7 @@ dev/
 ├── assets/
 │   ├── projetos/            covers (image and video) of each project
 │   ├── fontes/              woff2 fonts and the licenses
-│   └── ...                  photo, favicon, resumes and certificates as PDF
+│   └── ...                  photo, favicon and resumes as PDF
 └── ferramentas/           helper scripts (not part of the site)
 ```
 

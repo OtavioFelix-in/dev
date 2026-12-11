@@ -21,16 +21,16 @@
 <br>
 <br>
 
-<img src="https://img.shields.io/badge/HTML5-9a5b28?style=flat-square&logo=html5&logoColor=white&labelColor=15110d" alt="HTML5"> <img src="https://img.shields.io/badge/CSS3-9a5b28?style=flat-square&logo=css3&logoColor=white&labelColor=15110d" alt="CSS3"> <img src="https://img.shields.io/badge/JavaScript-9a5b28?style=flat-square&logo=javascript&logoColor=white&labelColor=15110d" alt="JavaScript"> <img src="https://img.shields.io/badge/GitHub%20Pages-9a5b28?style=flat-square&logo=github&logoColor=white&labelColor=15110d" alt="GitHub Pages"> <img src="https://img.shields.io/badge/PT%20%2F%20EN-9a5b28?style=flat-square&labelColor=15110d" alt="Português e inglês"> <img src="https://img.shields.io/badge/tema-claro%20%2B%20escuro-9a5b28?style=flat-square&labelColor=15110d" alt="Tema claro e escuro">
+<img src="https://img.shields.io/badge/HTML5-9a5b28?style=flat-square&logo=html5&logoColor=white&labelColor=15110d" alt="HTML5"> <img src="https://img.shields.io/badge/CSS3-9a5b28?style=flat-square&logo=css3&logoColor=white&labelColor=15110d" alt="CSS3"> <img src="https://img.shields.io/badge/JavaScript-9a5b28?style=flat-square&logo=javascript&logoColor=white&labelColor=15110d" alt="JavaScript"> <img src="https://img.shields.io/badge/GitHub%20Pages-9a5b28?style=flat-square&logo=github&logoColor=white&labelColor=15110d" alt="GitHub Pages"> <img src="https://img.shields.io/badge/PT%20%2F%20EN-9a5b28?style=flat-square&labelColor=15110d" alt="Português e inglês"> <img src="https://img.shields.io/badge/tema-claro-9a5b28?style=flat-square&labelColor=15110d" alt="Tema claro">
 
 <br>
 <br>
 
-[Início](https://otaviofelix-in.github.io/dev/) &nbsp;·&nbsp; [Projetos](https://otaviofelix-in.github.io/dev/projetos.html) &nbsp;·&nbsp; [Qualificações](https://otaviofelix-in.github.io/dev/skills.html) &nbsp;·&nbsp; [Contato](https://otaviofelix-in.github.io/dev/contato.html)
+[Início](https://otaviofelix-in.github.io/dev/) &nbsp;·&nbsp; [Projetos](https://otaviofelix-in.github.io/dev/projetos.html) &nbsp;·&nbsp; [Contato](https://otaviofelix-in.github.io/dev/contato.html) &nbsp;·&nbsp; [Carreira](https://otaviofelix-in.github.io/carreira/)
 
 <br>
 
-<img src="assets/readme/preview.jpg" alt="O site em três telas: tema claro no desktop, tema escuro no desktop e a versão para celular." width="100%">
+<img src="assets/readme/preview.jpg" alt="O site em três telas: a página inicial e a de projetos no desktop e a página inicial no celular." width="100%">
 
 </div>
 
@@ -44,40 +44,42 @@ Uma vitrine em um link só, para colar no LinkedIn, no currículo e no GitHub: *
 
 Os projetos são feitos com IA (Claude Code) e também programando. O site mostra a ideia, as decisões, os testes e a publicação, que são a minha parte.
 
+A minha trajetória (experiência, qualificações e eventos) fica no site irmão, o [carreira](https://github.com/OtavioFelix-in/carreira).
+
 ## Páginas
 
 | Página | O que tem |
 |---|---|
-| **Início** | apresentação, os projetos em destaque com capa animada, a experiência e o convite para conversar |
+| **Início** | apresentação, os projetos em destaque com capa animada e o convite para conversar |
 | **Projetos** | todos os projetos com capa, filtro por tipo (apps, sites que ensinam, ferramentas com IA, faculdade) e os que não têm página própria (SCPTI, Atendimentos de Pronto Socorro e Diagnóstico-PC, o mais recente) |
 | **Uma página por projeto** | Prumo, Commit English, Meu Bolso, Studify, Off Pilot, Mentes do Software e BolsoEstágio: a ideia, o que faz, como funciona por dentro e como foi feito |
-| **Qualificações** | cursos e certificados, com instituição, carga horária e o PDF de cada um |
 | **Contato** | e-mail, LinkedIn, GitHub e currículo em PDF (português e inglês) |
+| **Carreira ↗** | atalho no menu para o site de carreira, em outro repositório |
 
 ## O universo de cada projeto
 
-Ao abrir a página de um projeto, o site veste a identidade dele: as **cores**, as **fontes**, o formato dos cantos e um detalhe de marca, todos tirados do próprio projeto. Cada tema tem versão clara e escura.
+Ao abrir a página de um projeto, o site veste a identidade dele: as **cores**, as **fontes**, o formato dos cantos e um detalhe de marca, todos tirados do próprio projeto.
 
 | Projeto | O que muda |
 |---|---|
 | Prumo | papel milimetrado, tinta azul e fonte de livro |
 | Commit English | tinta marrom, vermelho de correção e a vinheta do diff |
-| Meu Bolso | preto com verde, no escuro desde a entrada |
+| Meu Bolso | tons de verde, a cor do app |
 | Studify | caderno pautado, azul-tinta e margem vermelha |
 | Mentes do Software | revista, filete duplo e o selo da edição |
 | BolsoEstágio | verde de planilha e números em fonte de código |
 | Off Pilot | verde-escuro de painel, âmbar e o interruptor "piloto automático" |
 
-Os temas ficam em `css/temas/` (um arquivo por projeto, mais o `comum.css`).
+Os temas ficam em `css/temas.css` (as regras comuns e um bloco por projeto).
 
 ## Detalhes de construção
 
 - **Português e inglês.** O botão troca o texto da página, o título da aba e a descrição para busca.
-- **Tema claro e escuro**, a escolha fica lembrada no navegador. Meu Bolso e Off Pilot abrem no escuro quando ainda não há escolha.
-- **JavaScript em módulos.** Cada recurso (tema, idioma, menu, filtros, capas) é um arquivo em `js/`, ligado por `js/main.js`. Por usar módulos, o site precisa de um servidor para abrir (veja "Rodando localmente").
+- **Tema claro.** O site tem só o tema claro; o escuro ficou para o [site de carreira](https://github.com/OtavioFelix-in/carreira).
+- **JavaScript em módulos.** Cada recurso (idioma, menu, filtros, capas) é um arquivo em `js/`, ligado por `js/main.js`. Por usar módulos, o site precisa de um servidor para abrir (veja "Rodando localmente").
 - **Capas em vídeo.** Cada projeto tem um vídeo curto, mudo e em loop. Ele só carrega e toca enquanto aparece na tela, e com "reduzir movimento" ligado fica a imagem parada.
 - **Sem pedir nada ao Google.** As fontes são servidas pelo próprio site (`assets/fontes/`, licença SIL OFL). O site não usa cookies, analytics nem formulários.
-- **Acessível.** Contraste conferido nos dois temas, foco visível, navegação por teclado, link "pular para o conteúdo" e respeito a `prefers-reduced-motion`.
+- **Acessível.** Contraste conferido, foco visível, navegação por teclado, link "pular para o conteúdo" e respeito a `prefers-reduced-motion`.
 - **Funciona sem JavaScript.** O conteúdo aparece mesmo se o script falhar.
 - **Preview ao compartilhar.** Tags Open Graph com URLs absolutas e dados estruturados (JSON-LD).
 - **Responsivo.** Verificado em tela de celular (390&nbsp;px) e de computador, sem rolagem horizontal.
@@ -86,11 +88,11 @@ Os temas ficam em `css/temas/` (um arquivo por projeto, mais o `comum.css`).
 
 Uma marca só no site: bege e marrom, com **um** acento. Hierarquia por peso e espaço, não por enfeite; nenhum número ou depoimento inventado.
 
-| | Claro | Escuro |
-|---|---|---|
-| Fundo | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-ffffff?style=flat-square) `#ffffff` | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-15110d?style=flat-square) `#15110d` |
-| Texto | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-1c1712?style=flat-square) `#1c1712` | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-f4ede3?style=flat-square) `#f4ede3` |
-| Acento | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-9a5b28?style=flat-square) `#9a5b28` | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-e0a36a?style=flat-square) `#e0a36a` |
+| | Cor |
+|---|---|
+| Fundo | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-ffffff?style=flat-square) `#ffffff` |
+| Texto | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-1c1712?style=flat-square) `#1c1712` |
+| Acento | ![](https://img.shields.io/badge/%20%20%20%20%20%20%20%20-9a5b28?style=flat-square) `#9a5b28` |
 
 **Tipografia:** [Fraunces](https://fonts.google.com/specimen/Fraunces) nos títulos e [Inter](https://fonts.google.com/specimen/Inter) no corpo. As páginas de projeto trazem as fontes do próprio projeto.
 
@@ -101,28 +103,17 @@ dev/
 ├── index.html             início
 ├── projetos.html          lista de projetos (gerada)
 ├── projetos/<projeto>.html  uma página por projeto (geradas)
-├── skills.html            qualificações
 ├── contato.html
 ├── css/
-│   ├── tokens.css           cores, raio e larguras (claro e escuro)
-│   ├── base.css             reset, corpo da página, foco e transição de página
-│   ├── cabecalho.css        cabeçalho, menu e botões de tema e idioma
-│   ├── apresentacao.css     o topo da página inicial
-│   ├── botoes.css
-│   ├── secoes.css           seções, títulos e chamada final
-│   ├── projetos.css         filtro, cartões e faixa de trabalho
-│   ├── pagina-projeto.css   a página de um projeto
-│   ├── qualificacoes.css    lista de cursos
-│   ├── contato.css
-│   ├── rodape.css
-│   ├── temas/               o tema de cada projeto (um arquivo por projeto + comum.css)
+│   ├── estilo.css           cores, base, cabeçalho, topo da home, botões, seções, contato e rodapé
+│   ├── projetos.css         filtro, cartões e a página de um projeto
+│   ├── temas.css            o tema de cada projeto (regras comuns e um bloco por projeto)
 │   ├── fontes.css           fontes do site
 │   └── fontes-projetos.css  fontes dos temas de projeto
 ├── js/                    um arquivo por recurso, ligados por main.js
 │   ├── main.js              ponto de entrada
-│   ├── armazenamento.js     lembrar tema e idioma no navegador
+│   ├── armazenamento.js     lembrar o idioma no navegador
 │   ├── transicao.js         fade entre páginas
-│   ├── tema.js              claro e escuro
 │   ├── idioma.js            português e inglês
 │   ├── menu.js              menu no celular
 │   ├── filtros.js           filtro dos projetos
@@ -132,7 +123,7 @@ dev/
 ├── assets/
 │   ├── projetos/            capas (imagem e vídeo) de cada projeto
 │   ├── fontes/              fontes em woff2 e as licenças
-│   └── ...                  foto, favicon, currículos e certificados em PDF
+│   └── ...                  foto, favicon e currículos em PDF
 └── ferramentas/           scripts de apoio (não fazem parte do site)
 ```
 

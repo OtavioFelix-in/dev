@@ -1,5 +1,5 @@
 """Gera as imagens de prévia do README (assets/readme/preview.jpg e preview-en.jpg):
-a home em três telas (claro no desktop, escuro no desktop e celular), sobre fundo bege.
+a home e a página de projetos no desktop e a home no celular, sobre fundo bege.
 Precisa do site rodando em http://localhost:8765 (python -m http.server 8765 na raiz do projeto).
 Uso: python ferramentas/gerar-preview.py
 """
@@ -9,15 +9,15 @@ from PIL import Image, ImageDraw, ImageFilter
 from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parent.parent
-URL = "http://localhost:8765/index.html"
+BASE = "http://localhost:8765/"
 LARG, ALT = 1680, 900
 
 
-def capturar(browser, lang, tema, w, h):
+def capturar(browser, lang, tema, w, h, pagina="index.html"):
     ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1.5)
     ctx.add_init_script(f"localStorage.setItem('of-lang','{lang}'); localStorage.setItem('of-theme','{tema}');")
     pg = ctx.new_page()
-    pg.goto(URL + "?preview", wait_until="networkidle")
+    pg.goto(BASE + pagina + "?preview", wait_until="networkidle")
     pg.wait_for_timeout(1800)
     caminho = RAIZ / "assets" / "readme" / f"_tmp_{lang}_{tema}_{w}.png"
     pg.screenshot(path=str(caminho))
@@ -55,14 +55,14 @@ def compor(lang, destino):
     with sync_playwright() as p:
         b = p.chromium.launch(channel="chrome")
         claro = capturar(b, lang, "light", 1280, 800)
-        escuro = capturar(b, lang, "dark", 1280, 800)
+        projetos = capturar(b, lang, "light", 1280, 800, "projetos.html")
         cel = capturar(b, lang, "light", 390, 844)
         b.close()
     tela = fundo()
-    # desktop claro ao fundo, escuro à frente, celular à direita
+    # home ao fundo, página de projetos à frente, celular à direita
     a = arredondar(claro.resize((900, 562), Image.LANCZOS), 18)
     sombra(tela, (50, 70, 900, 562)); tela.alpha_composite(a, (50, 70))
-    e = arredondar(escuro.resize((900, 562), Image.LANCZOS), 18)
+    e = arredondar(projetos.resize((900, 562), Image.LANCZOS), 18)
     sombra(tela, (500, 262, 900, 562)); tela.alpha_composite(e, (500, 262))
     c = cel.resize((300, int(300 * 844 / 390)), Image.LANCZOS)
     moldura = Image.new("RGBA", (c.width + 24, c.height + 24), (0, 0, 0, 0))
