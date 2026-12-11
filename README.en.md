@@ -70,7 +70,7 @@ Opening a project page, the site puts on that project's identity: its **colors**
 | BolsoEstágio | spreadsheet green and numbers in a code font |
 | Off Pilot | dark panel green, amber and the "autopilot" switch |
 
-The themes live in `css/projeto-temas.css`.
+The themes live in `css/temas/` (one file per project, plus `comum.css`).
 
 ## Build details
 
@@ -116,7 +116,7 @@ site/
 │   ├── qualificacoes.css    course list
 │   ├── contato.css          contact
 │   ├── rodape.css           footer
-│   ├── projeto-temas.css    each project's theme
+│   ├── temas/               each project's theme (one file per project + comum.css)
 │   ├── fontes.css           site fonts
 │   └── fontes-projetos.css  fonts of the project themes
 ├── js/                    one file per feature, wired together by main.js

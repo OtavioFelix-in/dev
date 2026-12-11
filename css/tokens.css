@@ -1,7 +1,7 @@
 /* ============ Tokens: cores, raio e larguras do site ============ */
 /* Uma marca só nos dois temas: destaque marrom/âmbar.
    --banco (azul-petróleo) é reservado, nos dois temas, a banco de dados: tags de SQL, PL/SQL e Oracle.
-   Os temas por projeto (projeto-temas.css) redefinem estas mesmas variáveis. */
+   Os temas por projeto (css/temas/) redefinem estas mesmas variáveis. */
 
 :root {
   --fundo: #15110d;

@@ -1,5 +1,5 @@
 /* ============ Página de um projeto (projetos/<nome>.html) ============ */
-/* O visual de cada projeto (cores, fontes, cantos) vem de projeto-temas.css. */
+/* O visual de cada projeto (cores, fontes, cantos) vem de css/temas/<projeto>.css. */
 
 .caso { max-width: var(--largura-max); margin: 0 auto; }
 .caso .secao { padding-block: 40px; }

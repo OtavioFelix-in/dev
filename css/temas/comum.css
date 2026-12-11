@@ -1,0 +1,40 @@
+/* Regras comuns a todos os temas de projeto. O tema de cada projeto fica em css/temas/<projeto>.css.
+   Projetos nativos em escuro (Meu Bolso, Off Pilot) abrem no escuro quando o visitante ainda não escolheu um tema. */
+
+[data-projeto] body { font-family: var(--ui); }
+[data-projeto] .botao,
+[data-projeto] .cartao-status,
+[data-projeto] .cartao-tags span,
+[data-projeto] .botao-tema,
+[data-projeto] .botao-idioma,
+[data-projeto] .caso-lateral,
+[data-projeto] .caso-capa img,
+[data-projeto] .caso-capa video,
+[data-projeto] .caso-imagem img { border-radius: var(--raio, var(--raio-padrao)); }
+[data-projeto] .caso-titulo,
+[data-projeto] .caso-subtitulo { font-weight: var(--peso-titulo, 600); }
+[data-projeto] .caso-destaque { border-left-width: 3px; border-radius: 0; background: var(--destaque-fundo); }
+[data-projeto] .caso-partes dt code { font-family: var(--codigo, var(--ui)); font-weight: 500; border-radius: var(--raio, var(--raio-padrao)); }
+[data-projeto] .caso { position: relative; }
+[data-projeto] body, [data-projeto] .cabecalho, [data-projeto] .caso-lateral { transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+.caso-vinheta { display: none; }
+/* faixa de fundo atrás do topo (cada tema define o desenho em --faixa) */
+[data-projeto] .caso::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: var(--faixa-altura, 560px);
+  transform: translateX(-50%);
+  pointer-events: none;
+  background-image: var(--faixa, none);
+  background-size: var(--faixa-tam, auto);
+  opacity: var(--faixa-opac, 1);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-projeto] body, [data-projeto] .cabecalho, [data-projeto] .caso-lateral { transition: none; }
+}

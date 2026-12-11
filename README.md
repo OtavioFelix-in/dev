@@ -68,7 +68,7 @@ Ao abrir a página de um projeto, o site veste a identidade dele: as **cores**, 
 | BolsoEstágio | verde de planilha e números em fonte de código |
 | Off Pilot | verde-escuro de painel, âmbar e o interruptor "piloto automático" |
 
-Os temas ficam em `css/projeto-temas.css`.
+Os temas ficam em `css/temas/` (um arquivo por projeto, mais o `comum.css`).
 
 ## Detalhes de construção
 
@@ -114,7 +114,7 @@ site/
 │   ├── qualificacoes.css    lista de cursos
 │   ├── contato.css
 │   ├── rodape.css
-│   ├── projeto-temas.css    o tema de cada projeto
+│   ├── temas/               o tema de cada projeto (um arquivo por projeto + comum.css)
 │   ├── fontes.css           fontes do site
 │   └── fontes-projetos.css  fontes dos temas de projeto
 ├── js/                    um arquivo por recurso, ligados por main.js

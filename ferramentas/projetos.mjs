@@ -13,7 +13,7 @@ export const categorias = [
 export const projetos = [
   {
     slug: "prumo",
-    tema: "prumo", // o site veste a identidade do projeto (css/projeto-temas.css)
+    tema: "prumo", // o site veste a identidade do projeto (css/temas/<projeto>.css)
     nome: "Prumo",
     categoria: "ensino",
     status: ["No ar", "Live"],

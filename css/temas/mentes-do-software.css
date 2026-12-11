@@ -1,0 +1,45 @@
+/* Tema do projeto: ao entrar na página, o site veste a identidade dele.
+   Tudo é escopado por [data-projeto="mentes-do-software"] no <html> e redefine só as variáveis do site
+   (cores, fontes, raio), então o resto do CSS acompanha sozinho. Tem versão clara e escura.
+   Cores e fontes vêm do CSS do próprio projeto.
+   Variáveis próprias: --raio (cantos), --peso-titulo, --ui (texto), --serifa (títulos), --codigo.
+   Carregado depois de comum.css e das fontes (fontes-projetos.css). */
+
+/* ============ Mentes do Software: revista, tinta e vermelho de revisão ============ */
+[data-projeto="mentes-do-software"] {
+  --serifa: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+  --ui: "IBM Plex Serif", Georgia, serif;
+  --codigo: "IBM Plex Mono", "Courier New", monospace;
+  --raio: 0px;
+  --peso-titulo: 700;
+}
+[data-projeto="mentes-do-software"][data-tema="light"] {
+  --fundo: #ffffff; --fundo-elevado: #f4f4ef; --fundo-elevado-2: #ecede7; --borda: #dcddd5;
+  --texto: #1e2432; --texto-suave: #4a505e; --texto-fraco: #646a78;
+  --destaque: #b8282e; --destaque-escuro: #8f1f24; --destaque-fundo: rgba(184, 40, 46, 0.07); --destaque-contraste: #ffffff;
+  --shadow: none;
+}
+[data-projeto="mentes-do-software"][data-tema="dark"] {
+  --fundo: #14171e; --fundo-elevado: #1b1f28; --fundo-elevado-2: #232833; --borda: #343a47;
+  --texto: #eceef0; --texto-suave: #b9bdc8; --texto-fraco: #9aa0ad;
+  --destaque: #f0777d; --destaque-escuro: #d85a61; --destaque-fundo: rgba(240, 119, 125, 0.12); --destaque-contraste: #14171e;
+}
+[data-projeto="mentes-do-software"] .caso-titulo { letter-spacing: -0.02em; line-height: 1; }
+[data-projeto="mentes-do-software"] .secao-titulo,
+[data-projeto="mentes-do-software"] .caso-subtitulo,
+[data-projeto="mentes-do-software"] .botao,
+[data-projeto="mentes-do-software"] .caso-lateral-titulo { font-family: var(--serifa); }
+[data-projeto="mentes-do-software"] .caso-cabecalho { padding-top: 104px; }
+/* filete duplo de capa de revista no topo */
+[data-projeto="mentes-do-software"] .caso-cabecalho::before {
+  content: ""; position: absolute; left: 24px; right: 24px; top: 40px; border-top: 4px double var(--texto);
+}
+/* selo da edição, como na capa da revista */
+[data-projeto="mentes-do-software"] .caso-vinheta {
+  display: grid; place-content: center; text-align: center; position: absolute; top: 88px; right: 40px;
+  width: 112px; aspect-ratio: 1; border-radius: 50%; background: var(--destaque); color: var(--destaque-contraste);
+  font-family: var(--serifa); line-height: 1.05; transform: rotate(-8deg); pointer-events: none;
+}
+.caso-vinheta .selo-n { font-size: 1.9rem; font-weight: 700; }
+.caso-vinheta .selo-d { font-size: 0.82rem; font-weight: 500; }
+@media (max-width: 900px) { [data-projeto="mentes-do-software"] .caso-vinheta { display: none; } }

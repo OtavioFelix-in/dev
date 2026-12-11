@@ -1,0 +1,34 @@
+/* Tema do projeto: ao entrar na página, o site veste a identidade dele.
+   Tudo é escopado por [data-projeto="studify"] no <html> e redefine só as variáveis do site
+   (cores, fontes, raio), então o resto do CSS acompanha sozinho. Tem versão clara e escura.
+   Cores e fontes vêm do CSS do próprio projeto.
+   Variáveis próprias: --raio (cantos), --peso-titulo, --ui (texto), --serifa (títulos), --codigo.
+   Carregado depois de comum.css e das fontes (fontes-projetos.css). */
+
+/* ============ Studify: caderno, azul-tinta e margem vermelha ============ */
+[data-projeto="studify"] {
+  --serifa: "Bricolage Grotesque", system-ui, sans-serif;
+  --ui: "Bricolage Grotesque", system-ui, sans-serif;
+  --raio: 8px;
+  --peso-titulo: 800;
+  --faixa:
+    linear-gradient(90deg, transparent var(--margem-x, 56px), var(--margem) var(--margem-x, 56px) calc(var(--margem-x, 56px) + 2px), transparent calc(var(--margem-x, 56px) + 2px)),
+    repeating-linear-gradient(to bottom, transparent 0 27px, var(--regua) 27px 28px);
+  --faixa-altura: 600px;
+}
+[data-projeto="studify"][data-tema="light"] {
+  --fundo: #f3efe6; --fundo-elevado: #fbf9f4; --fundo-elevado-2: #ece6da; --borda: #e4ded1;
+  --texto: #22201c; --texto-suave: #4a463f; --texto-fraco: #6a645a;
+  --destaque: #1f3a93; --destaque-escuro: #172c73; --destaque-fundo: rgba(31, 58, 147, 0.08); --destaque-contraste: #fbf9f4;
+  --regua: rgba(31, 58, 147, 0.1); --margem: rgba(200, 68, 47, 0.4);
+  --shadow: 0 14px 30px -16px rgba(34, 32, 28, 0.3);
+}
+[data-projeto="studify"][data-tema="dark"] {
+  --fundo: #16181d; --fundo-elevado: #1f2229; --fundo-elevado-2: #272e42; --borda: #2c2f36;
+  --texto: #ece8df; --texto-suave: #c3beb4; --texto-fraco: #8f8a80;
+  --destaque: #8ea4e8; --destaque-escuro: #6f87d0; --destaque-fundo: rgba(142, 164, 232, 0.14); --destaque-contraste: #16181d;
+  --regua: rgba(142, 164, 232, 0.09); --margem: rgba(224, 122, 98, 0.4);
+}
+[data-projeto="studify"] .caso-titulo { letter-spacing: -0.02em; }
+/* em tela estreita a margem do caderno vai para a borda, para não cortar o texto */
+@media (max-width: 900px) { [data-projeto="studify"] { --margem-x: 6px; } }

@@ -26,10 +26,10 @@ const ver = (arquivo) => `?v=${Math.floor(statSync(join(RAIZ, "assets", "projeto
 const verRaiz = (rel) => `?v=${Math.floor(statSync(join(RAIZ, rel)).mtimeMs / 1000)}`;
 
 // Os estilos do site, na ordem em que valem (os de baixo vencem os de cima quando empatam).
-// Páginas de projeto carregam ainda as fontes e o tema do próprio projeto.
+// Páginas de projeto carregam ainda as fontes, as regras comuns dos temas e o tema do próprio projeto.
 const CSS_SITE = ["tokens", "base", "cabecalho", "apresentacao", "botoes", "secoes", "projetos", "pagina-projeto", "qualificacoes", "contato", "rodape"];
 const linksCss = (p, tema) =>
-  [...CSS_SITE.map((n) => `css/${n}.css`), ...(tema ? ["css/fontes-projetos.css", "css/projeto-temas.css"] : [])]
+  [...CSS_SITE.map((n) => `css/${n}.css`), ...(tema ? ["css/fontes-projetos.css", "css/temas/comum.css", `css/temas/${tema}.css`] : [])]
     .map((c) => `<link rel="stylesheet" href="${p}${c}${verRaiz(c)}">`)
     .join("\n");
 
