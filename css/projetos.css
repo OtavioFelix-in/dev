@@ -1,4 +1,4 @@
-/* ============ Projetos: filtro, grade de cartões, "como construo" e faixa de trabalho ============ */
+/* ============ Projetos: filtro, grade de cartões e peças dos cartões ============ */
 
 /* ---------- Filtro por tipo (js/filtros.js) ---------- */
 .filtros {
@@ -146,48 +146,6 @@
   font-style: italic;
 }
 
-/* ---------- Como construo: quatro passos ---------- */
-.passos {
-  list-style: none;
-  margin: 32px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
-}
-.passos li { padding-top: 18px; border-top: 2px solid var(--destaque); }
-.passos-numero {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--destaque);
-}
-.passos h3 { font-family: var(--serifa); font-weight: 600; font-size: 1.15rem; margin: 0 0 8px; }
-.passos p { margin: 0; color: var(--texto-suave); font-size: 0.95rem; }
-
-/* ---------- Início: faixa de trabalho ---------- */
-.inicio-trabalho {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 24px;
-  align-items: center;
-  padding: 26px 28px;
-  background: var(--fundo-elevado);
-  border: 1px solid var(--borda);
-  border-radius: var(--raio-padrao);
-}
-.inicio-trabalho h3 { font-family: var(--serifa); font-weight: 600; font-size: 1.2rem; margin: 0 0 6px; }
-.inicio-trabalho p { margin: 0; color: var(--texto-suave); max-width: 64ch; }
-.inicio-trabalho-unico { grid-template-columns: 1fr; }
-
-@media (max-width: 900px) {
-  .passos { grid-template-columns: repeat(2, 1fr); }
-}
-
 @media (max-width: 760px) {
   .grade-projetos { grid-template-columns: 1fr; }
-  .passos { grid-template-columns: 1fr; }
-  .inicio-trabalho { grid-template-columns: 1fr; }
 }

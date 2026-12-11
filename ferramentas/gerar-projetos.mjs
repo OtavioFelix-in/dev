@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { categorias, projetos, outros } from "./projetos.mjs";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
-const URL_SITE = "https://otaviofelix-in.github.io/site/";
+const URL_SITE = "https://otaviofelix-in.github.io/dev/";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // Texto bilíngue: conteúdo em PT, tradução no data-en.
@@ -27,7 +27,7 @@ const verRaiz = (rel) => `?v=${Math.floor(statSync(join(RAIZ, rel)).mtimeMs / 10
 
 // Os estilos do site, na ordem em que valem (os de baixo vencem os de cima quando empatam).
 // Páginas de projeto carregam ainda as fontes, as regras comuns dos temas e o tema do próprio projeto.
-const CSS_SITE = ["tokens", "base", "cabecalho", "apresentacao", "botoes", "secoes", "projetos", "pagina-projeto", "qualificacoes", "contato", "rodape"];
+const CSS_SITE = ["tokens", "base", "cabecalho", "apresentacao", "botoes", "secoes", "projetos", "pagina-projeto", "contato", "rodape"];
 const linksCss = (p, tema) =>
   [...CSS_SITE.map((n) => `css/${n}.css`), ...(tema ? ["css/fontes-projetos.css", "css/temas/comum.css", `css/temas/${tema}.css`] : [])]
     .map((c) => `<link rel="stylesheet" href="${p}${c}${verRaiz(c)}">`)
@@ -80,7 +80,6 @@ ${linksCss(p, tema)}
     <nav class="cabecalho-links" id="cabecalho-links">
       <a href="${p}index.html" data-en="Home">Início</a>
       <a href="${p}projetos.html"${ativo ? ' class="atual" aria-current="page"' : ""} data-en="Projects">Projetos</a>
-      <a href="${p}skills.html" data-en="Qualifications">Qualificações</a>
       <a href="${p}contato.html" data-en="Contact">Contato</a>
     </nav>
     <button id="botao-idioma" class="botao-idioma" aria-label="Switch language / Mudar idioma" title="PT / EN">
@@ -172,7 +171,7 @@ function paginaLista() {
 
   <section class="secao secao-primeira" id="projetos">
     <p class="secao-sobretitulo" data-en="Projects">Projetos</p>
-    <h1 class="secao-titulo" data-en="Things I took from idea to live">O que eu tirei da cabeça e coloquei no ar</h1>
+    <h1 class="secao-titulo" data-en="My personal and academic projects">Meus projetos pessoais e acadêmicos</h1>
     <p class="secao-intro" data-en="Apps, sites that teach and tools that make AI work better. Open a project to see the idea behind it and how it works inside.">Apps, sites que ensinam e ferramentas que fazem a IA trabalhar melhor. Abra um projeto para ver a ideia por trás e como ele funciona por dentro.</p>
 
     <div class="filtros" role="group" aria-label="Filtrar projetos">
@@ -183,18 +182,6 @@ function paginaLista() {
 ${projetos.map((pr) => cardProjeto(pr, p)).join("\n")}
 ${outros.map(cardOutro).join("\n")}
     </div>
-  </section>
-
-  <section class="secao" id="como-construo">
-    <p class="secao-sobretitulo" data-en="Method">Método</p>
-    <h2 class="secao-titulo" data-en="How I build">Como eu construo</h2>
-    <p class="secao-intro" data-en="I build with AI (Claude Code). My part is the product: the idea, the decisions and the testing. The AI writes the code. These are the four steps every project goes through.">Eu construo com IA (Claude Code). A minha parte é o produto: a ideia, as decisões e os testes. Quem escreve o código é a IA. Estes são os quatro passos por onde todo projeto passa.</p>
-    <ol class="passos">
-      <li><span class="passos-numero">1</span><h3 data-en="The problem">O problema</h3><p data-en="It starts with something that bothers me or someone close: money without control, physics that only shows the formula, English that doesn't stick.">Começa com algo que incomoda a mim ou a alguém perto: dinheiro sem controle, física que só mostra a fórmula, inglês que não entra.</p></li>
-      <li><span class="passos-numero">2</span><h3 data-en="The plan">O plano</h3><p data-en="Before any code: who it's for, what each screen shows first and what stays out.">Antes de qualquer código: para quem é, o que cada tela mostra primeiro e o que fica de fora.</p></li>
-      <li><span class="passos-numero">3</span><h3 data-en="Building with AI">Construção com IA</h3><p data-en="I write the request, the AI builds and I adjust until it matches the plan.">Eu escrevo o pedido, a IA constrói e eu ajusto até ficar do jeito do plano.</p></li>
-      <li><span class="passos-numero">4</span><h3 data-en="Test and review">Teste e revisão</h3><p data-en="I use it for real, on desktop and phone, and only then publish. When the math matters, it's checked by tests.">Eu uso de verdade, no computador e no celular, e só depois publico. Quando a conta importa, ela é conferida por teste.</p></li>
-    </ol>
   </section>
 
   <section class="secao secao-chamada" id="contato-final">

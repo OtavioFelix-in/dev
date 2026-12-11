@@ -6,6 +6,7 @@ export const categorias = [
   { id: "apps", nome: ["Apps", "Apps"] },
   { id: "ensino", nome: ["Sites que ensinam", "Learning sites"] },
   { id: "ia", nome: ["Ferramentas com IA", "AI tools"] },
+  { id: "suporte", nome: ["Suporte técnico", "Tech support"] },
   { id: "faculdade", nome: ["Faculdade", "University"] },
 ];
 
@@ -298,7 +299,7 @@ export const outros = [
     recente: true, // marca o cartão como o último projeto
     nome: "Diagnóstico-PC",
     nomeEn: "Diagnóstico-PC",
-    categoria: "apps",
+    categoria: "suporte",
     status: ["Último projeto", "Latest project"],
     tags: ["PowerShell", "Windows"],
     icone: "terminal",

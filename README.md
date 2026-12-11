@@ -10,13 +10,13 @@
 
 <img src="assets/logo-ofs.svg" alt="Assinatura OFS" width="84">
 
-# site
+# dev
 
 **Vitrine pessoal de Otávio Felix da Silva: projetos, ideias e como falar comigo.**<br>HTML, CSS e JavaScript puros. Sem framework, sem build.
 
 <br>
 
-<a href="https://otaviofelix-in.github.io/site/"><img src="https://img.shields.io/badge/ver%20o%20site-otaviofelix--in.github.io%2Fsite-9a5b28?style=for-the-badge&labelColor=15110d" alt="Ver o site no ar"></a>
+<a href="https://otaviofelix-in.github.io/dev/"><img src="https://img.shields.io/badge/ver%20o%20site-otaviofelix--in.github.io%2Fdev-9a5b28?style=for-the-badge&labelColor=15110d" alt="Ver o site no ar"></a>
 
 <br>
 <br>
@@ -26,7 +26,7 @@
 <br>
 <br>
 
-[Início](https://otaviofelix-in.github.io/site/) &nbsp;·&nbsp; [Projetos](https://otaviofelix-in.github.io/site/projetos.html) &nbsp;·&nbsp; [Qualificações](https://otaviofelix-in.github.io/site/skills.html) &nbsp;·&nbsp; [Contato](https://otaviofelix-in.github.io/site/contato.html)
+[Início](https://otaviofelix-in.github.io/dev/) &nbsp;·&nbsp; [Projetos](https://otaviofelix-in.github.io/dev/projetos.html) &nbsp;·&nbsp; [Qualificações](https://otaviofelix-in.github.io/dev/skills.html) &nbsp;·&nbsp; [Contato](https://otaviofelix-in.github.io/dev/contato.html)
 
 <br>
 
@@ -42,14 +42,14 @@
 
 Uma vitrine em um link só, para colar no LinkedIn, no currículo e no GitHub: **o que eu penso, o que já coloquei no ar e como falar comigo** para conversar ou construir algo junto. Cada projeto tem a sua página, com a ideia, o que ele faz e como funciona por dentro.
 
-Os projetos são feitos com IA (Claude Code e Google AI Studio). O site não diz que eu escrevi o código: mostra a ideia, as decisões, os testes e a publicação, que são a minha parte.
+Os projetos são feitos com IA (Claude Code) e também programando. O site mostra a ideia, as decisões, os testes e a publicação, que são a minha parte.
 
 ## Páginas
 
 | Página | O que tem |
 |---|---|
 | **Início** | apresentação, os projetos em destaque com capa animada, a experiência e o convite para conversar |
-| **Projetos** | todos os projetos com capa, filtro por tipo (apps, sites que ensinam, ferramentas com IA, faculdade) e o método de construção |
+| **Projetos** | todos os projetos com capa, filtro por tipo (apps, sites que ensinam, ferramentas com IA, faculdade) e os que não têm página própria (SCPTI, Atendimentos de Pronto Socorro e Diagnóstico-PC, o mais recente) |
 | **Uma página por projeto** | Prumo, Commit English, Meu Bolso, Studify, Off Pilot, Mentes do Software e BolsoEstágio: a ideia, o que faz, como funciona por dentro e como foi feito |
 | **Qualificações** | cursos e certificados, com instituição, carga horária e o PDF de cada um |
 | **Contato** | e-mail, LinkedIn, GitHub e currículo em PDF (português e inglês) |
@@ -74,6 +74,7 @@ Os temas ficam em `css/temas/` (um arquivo por projeto, mais o `comum.css`).
 
 - **Português e inglês.** O botão troca o texto da página, o título da aba e a descrição para busca.
 - **Tema claro e escuro**, a escolha fica lembrada no navegador. Meu Bolso e Off Pilot abrem no escuro quando ainda não há escolha.
+- **JavaScript em módulos.** Cada recurso (tema, idioma, menu, filtros, capas) é um arquivo em `js/`, ligado por `js/main.js`. Por usar módulos, o site precisa de um servidor para abrir (veja "Rodando localmente").
 - **Capas em vídeo.** Cada projeto tem um vídeo curto, mudo e em loop. Ele só carrega e toca enquanto aparece na tela, e com "reduzir movimento" ligado fica a imagem parada.
 - **Sem pedir nada ao Google.** As fontes são servidas pelo próprio site (`assets/fontes/`, licença SIL OFL). O site não usa cookies, analytics nem formulários.
 - **Acessível.** Contraste conferido nos dois temas, foco visível, navegação por teclado, link "pular para o conteúdo" e respeito a `prefers-reduced-motion`.
@@ -96,7 +97,7 @@ Uma marca só no site: bege e marrom, com **um** acento. Hierarquia por peso e e
 ## Estrutura
 
 ```text
-site/
+dev/
 ├── index.html             início
 ├── projetos.html          lista de projetos (gerada)
 ├── projetos/<projeto>.html  uma página por projeto (geradas)
@@ -109,7 +110,7 @@ site/
 │   ├── apresentacao.css     o topo da página inicial
 │   ├── botoes.css
 │   ├── secoes.css           seções, títulos e chamada final
-│   ├── projetos.css         filtro, cartões, passos e faixa de trabalho
+│   ├── projetos.css         filtro, cartões e faixa de trabalho
 │   ├── pagina-projeto.css   a página de um projeto
 │   ├── qualificacoes.css    lista de cursos
 │   ├── contato.css
@@ -151,17 +152,18 @@ Os outros scripts de `ferramentas/` (precisam de Python com Playwright, Pillow e
 |---|---|
 | `gravar-quadros.py` | grava as capas em vídeo, quadro a quadro, em 1920x1200 |
 | `gravar-capas.py` | grava a capa do Prumo, que roda em tempo real |
+| `gravar-diagnostico-pc.py` | grava a capa do Diagnóstico-PC (a cena está em `ferramentas/diagnostico-pc/capa.html`) |
 | `fotografar-capas.py`, `fotografar-prumo.py`, `fotografar-commit-english.py` | refazem as imagens fixas das capas |
 | `baixar-fontes.py` | baixa as fontes e gera o CSS delas |
 | `gerar-preview.py` | refaz a imagem de prévia deste README |
 
 ## Rodando localmente
 
-Não há build nem dependências. Qualquer servidor estático serve:
+Não há build nem dependências. Qualquer servidor estático serve (abrir o `index.html` com duplo clique não funciona, porque o JavaScript usa módulos):
 
 ```bash
-git clone https://github.com/OtavioFelix-in/site.git
-cd site
+git clone https://github.com/OtavioFelix-in/dev.git
+cd dev
 python -m http.server 8000
 # abra http://localhost:8000
 ```

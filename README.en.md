@@ -10,13 +10,13 @@
 
 <img src="assets/logo-ofs.svg" alt="OFS signature" width="84">
 
-# site
+# dev
 
 **Personal showcase of Otávio Felix da Silva: projects, ideas and how to reach me.**<br>Plain HTML, CSS and JavaScript. No framework, no build.
 
 <br>
 
-<a href="https://otaviofelix-in.github.io/site/"><img src="https://img.shields.io/badge/view%20the%20site-otaviofelix--in.github.io%2Fsite-9a5b28?style=for-the-badge&labelColor=15110d" alt="View the live site"></a>
+<a href="https://otaviofelix-in.github.io/dev/"><img src="https://img.shields.io/badge/view%20the%20site-otaviofelix--in.github.io%2Fdev-9a5b28?style=for-the-badge&labelColor=15110d" alt="View the live site"></a>
 
 <br>
 <br>
@@ -26,7 +26,7 @@
 <br>
 <br>
 
-[Home](https://otaviofelix-in.github.io/site/) &nbsp;·&nbsp; [Projects](https://otaviofelix-in.github.io/site/projetos.html) &nbsp;·&nbsp; [Qualifications](https://otaviofelix-in.github.io/site/skills.html) &nbsp;·&nbsp; [Contact](https://otaviofelix-in.github.io/site/contato.html)
+[Home](https://otaviofelix-in.github.io/dev/) &nbsp;·&nbsp; [Projects](https://otaviofelix-in.github.io/dev/projetos.html) &nbsp;·&nbsp; [Qualifications](https://otaviofelix-in.github.io/dev/skills.html) &nbsp;·&nbsp; [Contact](https://otaviofelix-in.github.io/dev/contato.html)
 
 <br>
 
@@ -42,7 +42,7 @@
 
 A showcase behind a single link, to paste into LinkedIn, the resume and GitHub: **what I think, what I've put online and how to reach me** to talk or build something together. Each project has its own page, with the idea, what it does and how it works inside.
 
-The projects are built with AI (Claude Code and Google AI Studio). The site does not claim I wrote the code: it shows the idea, the decisions, the testing and the publishing, which are my part.
+The projects are built with AI (Claude Code) and also by coding. The site shows the idea, the decisions, the testing and the publishing, which are my part.
 
 > The site opens in Portuguese. The **EN** button in the header switches the whole page to English.
 
@@ -51,7 +51,7 @@ The projects are built with AI (Claude Code and Google AI Studio). The site does
 | Page | What's in it |
 |---|---|
 | **Home** | introduction, featured projects with an animated cover, experience and an invitation to talk |
-| **Projects** | every project with a cover, a filter by type (apps, learning sites, AI tools, university) and the building method |
+| **Projects** | every project with a cover, a filter by type (apps, learning sites, AI tools, university) and the ones without their own page (SCPTI, Emergency Room Care and Diagnóstico-PC, the latest) |
 | **One page per project** | Prumo, Commit English, Meu Bolso, Studify, Off Pilot, Mentes do Software and BolsoEstágio: the idea, what it does, how it works inside and how it was made |
 | **Qualifications** | courses and certificates, with institution, hours and the PDF of each one |
 | **Contact** | email, LinkedIn, GitHub and resume as PDF (Portuguese and English) |
@@ -76,6 +76,7 @@ The themes live in `css/temas/` (one file per project, plus `comum.css`).
 
 - **Portuguese and English.** The button switches the page text, the tab title and the search description.
 - **Light and dark theme**, the choice is remembered in the browser. Meu Bolso and Off Pilot open dark when there is no choice yet.
+- **JavaScript in modules.** Each feature (theme, language, menu, filters, covers) is a file in `js/`, wired together by `js/main.js`. Because it uses modules, the site needs a server to open (see "Running locally").
 - **Video covers.** Each project has a short, muted, looping video. It only loads and plays while on screen, and with "reduce motion" on it stays a still image.
 - **Nothing is requested from Google.** Fonts are served by the site itself (`assets/fontes/`, SIL OFL license). The site uses no cookies, analytics or forms.
 - **Accessible.** Contrast checked in both themes, visible focus, keyboard navigation, a "skip to content" link and `prefers-reduced-motion` respected.
@@ -98,7 +99,7 @@ One brand across the site: beige and brown, with **one** accent. Hierarchy throu
 ## Structure
 
 ```text
-site/
+dev/
 ├── index.html             home
 ├── projetos.html          project list (generated)
 ├── projetos/<project>.html  one page per project (generated)
@@ -111,7 +112,7 @@ site/
 │   ├── apresentacao.css     the top of the home page
 │   ├── botoes.css           buttons
 │   ├── secoes.css           sections, headings and closing call to action
-│   ├── projetos.css         filter, cards, steps and work strip
+│   ├── projetos.css         filter, cards and work strip
 │   ├── pagina-projeto.css   a project page
 │   ├── qualificacoes.css    course list
 │   ├── contato.css          contact
@@ -153,17 +154,18 @@ The other scripts in `ferramentas/` (need Python with Playwright, Pillow and ima
 |---|---|
 | `gravar-quadros.py` | records the video covers frame by frame, at 1920x1200 |
 | `gravar-capas.py` | records the Prumo cover, which runs in real time |
+| `gravar-diagnostico-pc.py` | records the Diagnóstico-PC cover (the scene is in `ferramentas/diagnostico-pc/capa.html`) |
 | `fotografar-capas.py`, `fotografar-prumo.py`, `fotografar-commit-english.py` | redo the still images of the covers |
 | `baixar-fontes.py` | downloads the fonts and generates their CSS |
 | `gerar-preview.py` | redoes this README's preview image |
 
 ## Running locally
 
-No build and no dependencies. Any static server works:
+No build and no dependencies. Any static server works (opening `index.html` by double-click does not work, because the JavaScript uses modules):
 
 ```bash
-git clone https://github.com/OtavioFelix-in/site.git
-cd site
+git clone https://github.com/OtavioFelix-in/dev.git
+cd dev
 python -m http.server 8000
 # open http://localhost:8000
 ```
