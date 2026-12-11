@@ -1,0 +1,28 @@
+/* ============ Contato ============ */
+
+.secao-contato { text-align: center; }
+.secao-contato .secao-intro { margin-left: auto; margin-right: auto; }
+
+.contato-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+  text-align: left;
+}
+.contato-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--fundo-elevado);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-padrao);
+  padding: 16px 18px;
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.contato-item:hover { border-color: var(--destaque-escuro); transform: translateY(-2px); color: var(--destaque); }
+.contato-item svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--destaque); }

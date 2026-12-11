@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="light" data-projeto="studify">
+<html lang="pt-BR" data-tema="light" data-projeto="studify">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("com-js")</script>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15110d" media="(prefers-color-scheme: dark)">
 <title data-en="Studify — Otávio Felix's projects">Studify — Projetos de Otávio Felix</title>
@@ -22,31 +22,41 @@
 <link rel="icon" href="../assets/favicon-48.png?v=2" sizes="48x48" type="image/png">
 <link rel="shortcut icon" href="../favicon.ico?v=2">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="../css/style.css?v=1796062181">
-<link rel="stylesheet" href="../css/fontes-projetos.css">
-<link rel="stylesheet" href="../css/projeto-temas.css?v=1796062940">
+<link rel="stylesheet" href="../css/tokens.css?v=1796949782">
+<link rel="stylesheet" href="../css/base.css?v=1796949782">
+<link rel="stylesheet" href="../css/cabecalho.css?v=1796949782">
+<link rel="stylesheet" href="../css/apresentacao.css?v=1796949814">
+<link rel="stylesheet" href="../css/botoes.css?v=1796949814">
+<link rel="stylesheet" href="../css/secoes.css?v=1796949814">
+<link rel="stylesheet" href="../css/projetos.css?v=1796949842">
+<link rel="stylesheet" href="../css/pagina-projeto.css?v=1796949842">
+<link rel="stylesheet" href="../css/qualificacoes.css?v=1796949856">
+<link rel="stylesheet" href="../css/contato.css?v=1796949856">
+<link rel="stylesheet" href="../css/rodape.css?v=1796949856">
+<link rel="stylesheet" href="../css/fontes-projetos.css?v=1796949903">
+<link rel="stylesheet" href="../css/projeto-temas.css?v=1796949943">
 </head>
 <body>
 
-<a class="skip-link" href="#conteudo" data-en="Skip to content">Pular para o conteúdo</a>
+<a class="pular-conteudo" href="#conteudo" data-en="Skip to content">Pular para o conteúdo</a>
 
-<header class="nav" id="nav">
-  <div class="nav-inner">
-    <a href="../index.html" class="nav-logo" aria-label="Otávio Felix — início"><span class="nav-logo-mark" aria-hidden="true"></span></a>
-    <nav class="nav-links" id="nav-links">
+<header class="cabecalho" id="cabecalho">
+  <div class="cabecalho-miolo">
+    <a href="../index.html" class="cabecalho-logo" aria-label="Otávio Felix — início"><span class="cabecalho-logo-marca" aria-hidden="true"></span></a>
+    <nav class="cabecalho-links" id="cabecalho-links">
       <a href="../index.html" data-en="Home">Início</a>
-      <a href="../projetos.html" class="active" aria-current="page" data-en="Projects">Projetos</a>
+      <a href="../projetos.html" class="atual" aria-current="page" data-en="Projects">Projetos</a>
       <a href="../skills.html" data-en="Qualifications">Qualificações</a>
       <a href="../contato.html" data-en="Contact">Contato</a>
     </nav>
-    <button id="lang-toggle" class="lang-toggle" aria-label="Switch language / Mudar idioma" title="PT / EN">
-      <span id="lang-toggle-label">EN</span>
+    <button id="botao-idioma" class="botao-idioma" aria-label="Switch language / Mudar idioma" title="PT / EN">
+      <span id="botao-idioma-rotulo">EN</span>
     </button>
-    <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema claro/escuro" title="Alternar tema">
-      <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+    <button id="botao-tema" class="botao-tema" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+      <svg id="icone-sol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg id="icone-lua" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
     </button>
-    <button id="nav-toggle" class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+    <button id="botao-menu" class="botao-menu" aria-label="Abrir menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -54,31 +64,31 @@
 
 <main id="conteudo">
 
-  <article class="case">
-    <header class="section section-first case-head">
-      <a class="case-back" href="../projetos.html" data-en="← All projects">← Todos os projetos</a>
-      <div class="pcard-meta"><span class="card-status" data-en="In development">Em desenvolvimento</span><span class="pcard-cat" data-en="Apps">Apps</span><span class="pcard-cat">2026</span></div>
-      <h1 class="case-title">Studify</h1>
-      <p class="case-lead" data-en="A study planner for Android: exams, assignments and deadlines in one place, with reminders and Pomodoro.">Agenda de estudos para Android: provas, trabalhos e prazos num lugar só, com lembretes e Pomodoro.</p>
-      <div class="hero-actions">
-        <a href="https://otaviofelix-in.github.io/Studify-Site/" target="_blank" rel="noopener" class="btn btn-primary" data-en="Open the site">Abrir o site</a>
-        <a href="https://github.com/OtavioFelix-in/Studify" target="_blank" rel="noopener" class="btn btn-ghost" data-en="View on GitHub">Ver no GitHub</a>
+  <article class="caso">
+    <header class="secao secao-primeira caso-cabecalho">
+      <a class="caso-voltar" href="../projetos.html" data-en="← All projects">← Todos os projetos</a>
+      <div class="cartao-projeto-info"><span class="cartao-status" data-en="In development">Em desenvolvimento</span><span class="cartao-projeto-categoria" data-en="Apps">Apps</span><span class="cartao-projeto-categoria">2026</span></div>
+      <h1 class="caso-titulo">Studify</h1>
+      <p class="caso-intro" data-en="A study planner for Android: exams, assignments and deadlines in one place, with reminders and Pomodoro.">Agenda de estudos para Android: provas, trabalhos e prazos num lugar só, com lembretes e Pomodoro.</p>
+      <div class="apresentacao-acoes">
+        <a href="https://otaviofelix-in.github.io/Studify-Site/" target="_blank" rel="noopener" class="botao botao-principal" data-en="Open the site">Abrir o site</a>
+        <a href="https://github.com/OtavioFelix-in/Studify" target="_blank" rel="noopener" class="botao botao-vazado" data-en="View on GitHub">Ver no GitHub</a>
       </div>
       
     </header>
 
-    <figure class="case-cover">
+    <figure class="caso-capa">
       <video class="capa-video" src="../assets/projetos/studify.mp4?v=1796063351" poster="../assets/projetos/studify.jpg?v=1796062787" muted loop playsinline preload="none" aria-hidden="true" width="1000" height="625"></video>
     </figure>
 
-    <section class="section case-grid">
-      <div class="case-main">
-        <h2 class="case-h" data-en="The idea">A ideia</h2>
+    <section class="secao caso-grade">
+      <div class="caso-principal">
+        <h2 class="caso-subtitulo" data-en="The idea">A ideia</h2>
         <p data-en="Lots of people keep exams and assignments in their phone's notes app, and deadlines slip by unannounced.">Muita gente organiza provas e trabalhos no bloco de notas do celular, e aí o prazo passa sem aviso.</p>
         <p data-en="Studify is a simple place to write things down, get reminded at the right time and know, in two seconds, what's due first.">O Studify é um lugar simples para anotar, receber o lembrete na hora certa e saber, em dois segundos, o que vence primeiro.</p>
 
-        <h2 class="case-h" data-en="What it does">O que dá para fazer</h2>
-        <ul class="case-list">
+        <h2 class="caso-subtitulo" data-en="What it does">O que dá para fazer</h2>
+        <ul class="caso-lista">
           <li data-en="Tasks with type, deadline, steps and a configurable reminder.">Tarefas com tipo, prazo, etapas e lembrete configurável.</li>
           <li data-en="Modules and subjects with colors, filters and search.">Módulos e matérias com cores, filtro e busca.</li>
           <li data-en="A monthly calendar and a Pomodoro that keeps running with the app closed.">Calendário mensal e Pomodoro que continua rodando com o app fechado.</li>
@@ -86,19 +96,19 @@
           <li data-en="An Android home-screen widget.">Widget na tela inicial do Android.</li>
         </ul>
       </div>
-      <aside class="case-side">
-        <h2 class="case-side-h" data-en="Built with">Feito com</h2>
-        <div class="card-tags"><span>React Native</span><span>Expo</span><span>SQLite</span><span>Supabase</span></div>
-        <h2 class="case-side-h" data-en="How I built it">Como eu construí</h2>
+      <aside class="caso-lateral">
+        <h2 class="caso-lateral-titulo" data-en="Built with">Feito com</h2>
+        <div class="cartao-tags"><span>React Native</span><span>Expo</span><span>SQLite</span><span>Supabase</span></div>
+        <h2 class="caso-lateral-titulo" data-en="How I built it">Como eu construí</h2>
         <p data-en="Built with Claude Code. The idea, the rules for each screen and the testing are mine; the code was written by the AI.">Feito com o Claude Code. A ideia, as regras de cada tela e os testes são meus; o código foi escrito pela IA.</p>
       </aside>
     </section>
 
 
 
-    <section class="section">
-      <h2 class="case-h" data-en="How it works inside">Como funciona por dentro</h2>
-      <dl class="case-parts">
+    <section class="secao">
+      <h2 class="caso-subtitulo" data-en="How it works inside">Como funciona por dentro</h2>
+      <dl class="caso-partes">
         <div><dt><code>React Native + Expo</code></dt><dd data-en="One codebase for phone and tablet.">Um código só para celular e tablet.</dd></div>
         <div><dt><code>expo-sqlite</code></dt><dd data-en="Offline first: everything works without internet.">Offline primeiro: tudo funciona sem internet.</dd></div>
         <div><dt><code>Supabase</code></dt><dd data-en="Optional sync between devices.">Sincronização opcional entre aparelhos.</dd></div>
@@ -109,22 +119,22 @@
 
   </article>
 
-  <section class="section section-cta" id="contato-final">
-    <h2 class="section-title" data-en="Want to talk about this project?">Quer conversar sobre este projeto?</h2>
-    <p class="section-note" data-en="Feedback, an idea to build together or a role: send me a message.">Feedback, uma ideia para construir junto ou uma vaga: me chama.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="mailto:otavio.felix433@gmail.com" data-en="Send an email">Enviar e-mail</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/otaviofelix" target="_blank" rel="noopener">LinkedIn</a>
+  <section class="secao secao-chamada" id="contato-final">
+    <h2 class="secao-titulo" data-en="Want to talk about this project?">Quer conversar sobre este projeto?</h2>
+    <p class="secao-nota" data-en="Feedback, an idea to build together or a role: send me a message.">Feedback, uma ideia para construir junto ou uma vaga: me chama.</p>
+    <div class="apresentacao-acoes">
+      <a class="botao botao-principal" href="mailto:otavio.felix433@gmail.com" data-en="Send an email">Enviar e-mail</a>
+      <a class="botao botao-vazado" href="https://www.linkedin.com/in/otaviofelix" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </section>
 
 </main>
 
-<footer class="footer">
-  <p>Otávio Felix da Silva · Paulínia, SP · <span id="year"></span></p>
-  <p class="footer-links"><a href="https://www.linkedin.com/in/otaviofelix" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/OtavioFelix-in" target="_blank" rel="noopener">GitHub</a><a href="../contato.html" data-en="Contact">Contato</a></p>
+<footer class="rodape">
+  <p>Otávio Felix da Silva · Paulínia, SP · <span id="ano"></span></p>
+  <p class="rodape-links"><a href="https://www.linkedin.com/in/otaviofelix" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/OtavioFelix-in" target="_blank" rel="noopener">GitHub</a><a href="../contato.html" data-en="Contact">Contato</a></p>
 </footer>
 
-<script src="../js/main.js?v=1796049632"></script>
+<script type="module" src="../js/main.js?v=1796949739"></script>
 </body>
 </html>

@@ -105,11 +105,31 @@ site/
 ├── skills.html            qualifications
 ├── contato.html           contact
 ├── css/
-│   ├── style.css            tokens (light/dark), components, responsive
+│   ├── tokens.css           colors, radius and widths (light and dark)
+│   ├── base.css             reset, page body, focus and page transition
+│   ├── cabecalho.css        header, menu and the theme and language buttons
+│   ├── apresentacao.css     the top of the home page
+│   ├── botoes.css           buttons
+│   ├── secoes.css           sections, headings and closing call to action
+│   ├── projetos.css         filter, cards, steps and work strip
+│   ├── pagina-projeto.css   a project page
+│   ├── qualificacoes.css    course list
+│   ├── contato.css          contact
+│   ├── rodape.css           footer
 │   ├── projeto-temas.css    each project's theme
 │   ├── fontes.css           site fonts
 │   └── fontes-projetos.css  fonts of the project themes
-├── js/main.js             theme, language, menu, filters, video covers
+├── js/                    one file per feature, wired together by main.js
+│   ├── main.js              entry point
+│   ├── armazenamento.js     remember theme and language in the browser
+│   ├── transicao.js         fade between pages
+│   ├── tema.js              light and dark
+│   ├── idioma.js            Portuguese and English
+│   ├── menu.js              mobile menu
+│   ├── filtros.js           project filter
+│   ├── capas-video.js       videos that play only on screen
+│   ├── revelacao.js         heading strokes on scroll
+│   └── rodape.js            footer year
 ├── assets/
 │   ├── projetos/            covers (image and video) of each project
 │   ├── fontes/              woff2 fonts and the licenses
@@ -142,8 +162,8 @@ The other scripts in `ferramentas/` (need Python with Playwright, Pillow and ima
 No build and no dependencies. Any static server works:
 
 ```bash
-git clone https://github.com/OtavioFelix-in/site-pessoal.git
-cd site-pessoal
+git clone https://github.com/OtavioFelix-in/site.git
+cd site
 python -m http.server 8000
 # open http://localhost:8000
 ```

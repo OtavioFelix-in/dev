@@ -1,0 +1,41 @@
+/* ============ Qualificações: cursos agrupados por instituição ============ */
+/* A origem de cada curso (instituição · horas · ano) é o link para o certificado em PDF. */
+
+.cursos { margin-top: 8px; }
+.cursos-dica { margin: 8px 0 0; font-size: 0.85rem; color: var(--texto-fraco); }
+
+.curso-grupo { margin-top: 28px; }
+.curso-grupo h3 {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--texto-fraco);
+}
+
+.curso-lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--borda); }
+.curso-lista li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--borda);
+}
+.curso-nome { color: var(--texto); }
+.curso-origem {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 16px;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--texto-fraco);
+}
+.curso-origem a { color: var(--texto-suave); text-decoration: none; border-bottom: 1px solid var(--borda); }
+.curso-origem a:hover { color: var(--destaque); border-color: var(--destaque); }
+
+@media (max-width: 760px) {
+  .curso-lista li { grid-template-columns: 1fr; gap: 2px; }
+  .curso-origem { justify-content: flex-start; }
+}

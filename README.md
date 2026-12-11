@@ -103,11 +103,31 @@ site/
 ├── skills.html            qualificações
 ├── contato.html
 ├── css/
-│   ├── style.css            tokens (claro/escuro), componentes, responsivo
+│   ├── tokens.css           cores, raio e larguras (claro e escuro)
+│   ├── base.css             reset, corpo da página, foco e transição de página
+│   ├── cabecalho.css        cabeçalho, menu e botões de tema e idioma
+│   ├── apresentacao.css     o topo da página inicial
+│   ├── botoes.css
+│   ├── secoes.css           seções, títulos e chamada final
+│   ├── projetos.css         filtro, cartões, passos e faixa de trabalho
+│   ├── pagina-projeto.css   a página de um projeto
+│   ├── qualificacoes.css    lista de cursos
+│   ├── contato.css
+│   ├── rodape.css
 │   ├── projeto-temas.css    o tema de cada projeto
 │   ├── fontes.css           fontes do site
 │   └── fontes-projetos.css  fontes dos temas de projeto
-├── js/main.js             tema, idioma, menu, filtros, capas em vídeo
+├── js/                    um arquivo por recurso, ligados por main.js
+│   ├── main.js              ponto de entrada
+│   ├── armazenamento.js     lembrar tema e idioma no navegador
+│   ├── transicao.js         fade entre páginas
+│   ├── tema.js              claro e escuro
+│   ├── idioma.js            português e inglês
+│   ├── menu.js              menu no celular
+│   ├── filtros.js           filtro dos projetos
+│   ├── capas-video.js       vídeos que tocam só na tela
+│   ├── revelacao.js         traços dos títulos ao rolar
+│   └── rodape.js            ano do rodapé
 ├── assets/
 │   ├── projetos/            capas (imagem e vídeo) de cada projeto
 │   ├── fontes/              fontes em woff2 e as licenças
@@ -140,8 +160,8 @@ Os outros scripts de `ferramentas/` (precisam de Python com Playwright, Pillow e
 Não há build nem dependências. Qualquer servidor estático serve:
 
 ```bash
-git clone https://github.com/OtavioFelix-in/site-pessoal.git
-cd site-pessoal
+git clone https://github.com/OtavioFelix-in/site.git
+cd site
 python -m http.server 8000
 # abra http://localhost:8000
 ```

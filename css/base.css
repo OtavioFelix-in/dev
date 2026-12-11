@@ -1,0 +1,45 @@
+/* ============ Base: reset, corpo da página e acessibilidade ============ */
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; }
+
+/* As entradas laterais não podem gerar rolagem horizontal */
+main { overflow-x: clip; }
+
+/* Transição entre páginas (js/transicao.js).
+   Só existe quando o JS roda (classe com-js no <html>); sem JS o conteúdo aparece direto. */
+.com-js body { opacity: 0; transition: opacity 0.22s ease; }
+.com-js body.pagina-carregada { opacity: 1; }
+.com-js body.pagina-saindo { opacity: 0; }
+
+/* Acessibilidade: foco visível e atalho para pular o cabeçalho */
+:focus-visible { outline: 2px solid var(--destaque); outline-offset: 3px; border-radius: 3px; }
+
+.pular-conteudo {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--destaque);
+  color: var(--destaque-contraste);
+  padding: 10px 16px;
+  z-index: 200;
+  border-radius: 0 0 8px 0;
+  font-weight: 600;
+}
+.pular-conteudo:focus { left: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .com-js body { opacity: 1; transition: none; }
+}

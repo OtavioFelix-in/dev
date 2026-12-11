@@ -1,0 +1,80 @@
+/* ============ Seções: espaçamento, sobretítulo, título, textos de apoio e chamada final ============ */
+
+.secao {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+/* Páginas sem apresentação acima precisam de mais respiro no topo */
+.secao-primeira { padding-top: 72px; }
+
+.secao-sobretitulo {
+  position: relative;
+  display: inline-block;
+  color: var(--destaque);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+/* Número antes do sobretítulo, vindo do atributo data-num (ex.: "04 — QUALIFICAÇÕES") */
+.secao-sobretitulo[data-num]::before {
+  content: attr(data-num) " — ";
+  color: var(--texto-fraco);
+  font-weight: 700;
+}
+/* Linha que cresce ao lado do sobretítulo quando a seção aparece (classe visivel, de js/revelacao.js) */
+.secao-sobretitulo::after {
+  content: '';
+  display: inline-block;
+  width: 0; height: 1px;
+  margin-left: 10px; vertical-align: middle;
+  background: var(--destaque);
+  transition: width 0.8s ease 0.2s;
+}
+.visivel .secao-sobretitulo::after { width: 36px; }
+
+.secao-titulo {
+  position: relative;
+  padding-bottom: 14px;
+  font-family: var(--serifa);
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+}
+/* Traço que se desenha sob o título quando a seção aparece */
+.secao-titulo::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 56px; height: 3px; border-radius: 2px;
+  background: var(--destaque);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(.2,.7,.2,1) 0.3s;
+}
+.visivel .secao-titulo::after { transform: scaleX(1); }
+
+.secao-intro {
+  color: var(--texto-suave);
+  max-width: 680px;
+  margin: -8px 0 40px;
+}
+.secao-nota { color: var(--texto-suave); max-width: 52ch; margin: 0 0 28px; }
+.secao-mais { margin: 32px 0 0; }
+
+/* Chamada final: filete no topo e botões logo abaixo do texto */
+.secao-chamada { position: relative; }
+.secao-chamada::before { content: ""; position: absolute; top: 0; left: 24px; right: 24px; border-top: 1px solid var(--borda); }
+.secao-chamada .apresentacao-acoes { margin-top: 8px; }
+
+@media (max-width: 760px) {
+  .secao { padding: 48px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secao-titulo::after { transition: none; transform: scaleX(1); }
+  .secao-sobretitulo::after { transition: none; width: 36px; }
+}

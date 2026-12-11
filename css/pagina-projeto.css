@@ -1,0 +1,106 @@
+/* ============ Página de um projeto (projetos/<nome>.html) ============ */
+/* O visual de cada projeto (cores, fontes, cantos) vem de projeto-temas.css. */
+
+.caso { max-width: var(--largura-max); margin: 0 auto; }
+.caso .secao { padding-block: 40px; }
+
+.caso-cabecalho { padding-bottom: 8px; }
+.caso-cabecalho .apresentacao-acoes { justify-content: flex-start; }
+.caso-voltar {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.caso-voltar:hover { color: var(--destaque); }
+.caso-titulo {
+  font-family: var(--serifa);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 14px 0 16px;
+}
+.caso-intro { color: var(--texto-suave); font-size: 1.1rem; max-width: 62ch; margin: 0 0 28px; }
+
+/* Capa e imagens da galeria */
+.caso-capa, .caso-imagem { margin: 0; padding: 0 24px; }
+.caso-capa img, .caso-capa video, .caso-imagem img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-padrao);
+  background: var(--fundo-elevado-2);
+}
+.caso-imagem { margin-top: 24px; }
+.caso-imagem figcaption { margin-top: 10px; color: var(--texto-fraco); font-size: 0.88rem; }
+
+/* Texto à esquerda, ficha lateral à direita */
+.caso-grade { display: grid; grid-template-columns: 1.7fr 1fr; gap: 56px; align-items: start; }
+.caso-subtitulo { font-family: var(--serifa); font-weight: 600; font-size: 1.5rem; margin: 0 0 14px; }
+.caso-principal .caso-subtitulo:not(:first-child) { margin-top: 36px; }
+.caso-principal p { color: var(--texto-suave); max-width: 64ch; margin: 0 0 14px; }
+.caso-lista { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--texto-suave); max-width: 64ch; }
+.caso-lista li::marker { color: var(--destaque); }
+
+.caso-lateral {
+  position: sticky;
+  top: 84px;
+  padding: 22px;
+  background: var(--fundo-elevado);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-padrao);
+}
+.caso-lateral-titulo {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-fraco);
+}
+.caso-lateral .cartao-tags { margin-bottom: 22px; }
+.caso-lateral p { margin: 0; color: var(--texto-suave); font-size: 0.92rem; }
+
+/* Lista "peça → o que faz" */
+.caso-partes { margin: 0; border-top: 1px solid var(--borda); }
+.caso-partes > div {
+  display: grid;
+  grid-template-columns: minmax(150px, 260px) 1fr;
+  gap: 20px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--borda);
+}
+.caso-partes dt code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  color: var(--destaque);
+  background: var(--destaque-fundo);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+.caso-partes dd { margin: 0; color: var(--texto-suave); }
+
+.caso-destaque {
+  margin: 28px 0 0;
+  padding: 18px 20px;
+  border-left: 3px solid var(--destaque);
+  background: var(--fundo-elevado);
+  border-radius: 0 var(--raio-padrao) var(--raio-padrao) 0;
+  color: var(--texto);
+  max-width: 72ch;
+}
+
+@media (max-width: 900px) {
+  .caso-grade { grid-template-columns: 1fr; gap: 28px; }
+  .caso-lateral { position: static; }
+}
+
+@media (max-width: 760px) {
+  .caso-capa, .caso-imagem { padding: 0 16px; }
+  .caso-partes > div { grid-template-columns: 1fr; gap: 6px; }
+}
