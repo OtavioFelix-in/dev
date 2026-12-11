@@ -1,0 +1,223 @@
+/* Temas dos projetos. Ao entrar na página de um projeto, o site veste a identidade dele:
+   cada tema é escopado por [data-projeto="<nome>"] no <html> e redefine só as variáveis do site
+   (cores, fontes, raio), então o resto do CSS acompanha sozinho. Cores e fontes vêm do CSS do próprio projeto.
+   Variáveis próprias: --raio (cantos), --peso-titulo, --ui (texto), --serifa (títulos), --codigo.
+   Primeiro as regras comuns a todos, depois um bloco por projeto. As fontes vêm de fontes-projetos.css. */
+
+[data-projeto] body { font-family: var(--ui); }
+[data-projeto] .botao,
+[data-projeto] .cartao-status,
+[data-projeto] .cartao-tags span,
+[data-projeto] .botao-idioma,
+[data-projeto] .caso-lateral,
+[data-projeto] .caso-capa img,
+[data-projeto] .caso-capa video,
+[data-projeto] .caso-imagem img { border-radius: var(--raio, var(--raio-padrao)); }
+[data-projeto] .caso-titulo,
+[data-projeto] .caso-subtitulo { font-weight: var(--peso-titulo, 600); }
+[data-projeto] .caso-destaque { border-left-width: 3px; border-radius: 0; background: var(--destaque-fundo); }
+[data-projeto] .caso-partes dt code { font-family: var(--codigo, var(--ui)); font-weight: 500; border-radius: var(--raio, var(--raio-padrao)); }
+[data-projeto] .caso { position: relative; }
+[data-projeto] body, [data-projeto] .cabecalho, [data-projeto] .caso-lateral { transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+.caso-vinheta { display: none; }
+/* faixa de fundo atrás do topo (cada tema define o desenho em --faixa) */
+[data-projeto] .caso::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: var(--faixa-altura, 560px);
+  transform: translateX(-50%);
+  pointer-events: none;
+  background-image: var(--faixa, none);
+  background-size: var(--faixa-tam, auto);
+  opacity: var(--faixa-opac, 1);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-projeto] body, [data-projeto] .cabecalho, [data-projeto] .caso-lateral { transition: none; }
+}
+
+/* ============ Prumo: papel milimetrado, tinta azul, livro de física ============ */
+[data-projeto="prumo"] {
+  --serifa: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --raio: 2px;
+  --peso-titulo: 600;
+  --mm-fino: #d3e4d8;
+  --mm-grosso: #a9c9b5;
+  --faixa:
+    linear-gradient(var(--mm-grosso) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mm-grosso) 1px, transparent 1px),
+    linear-gradient(var(--mm-fino) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mm-fino) 1px, transparent 1px);
+  --faixa-tam: 60px 60px, 60px 60px, 12px 12px, 12px 12px;
+  --faixa-opac: 0.55;
+}
+[data-projeto="prumo"] {
+  --fundo: #fbfbf9; --fundo-elevado: #f3f3ef; --fundo-elevado-2: #ebebe5; --borda: #d9dde3;
+  --texto: #1b2638; --texto-suave: #4a5568; --texto-fraco: #5c6679;
+  --destaque: #1e4fa3; --destaque-escuro: #173f83; --destaque-fundo: rgba(30, 79, 163, 0.09); --destaque-contraste: #ffffff;
+  --shadow: 0 10px 30px -14px rgba(27, 38, 56, 0.25);
+}
+[data-projeto="prumo"] .caso-titulo { letter-spacing: -0.01em; }
+[data-projeto="prumo"] .caso-partes dt code { font-family: var(--ui); }
+
+/* ============ Commit English: papel quente, tinta marrom, vermelho de correção ============ */
+[data-projeto="commit-english"] {
+  --serifa: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+  --ui: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+  --codigo: "Kode Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --raio: 2px;
+  --peso-titulo: 700;
+  --acerto: #2e6a3e; --acerto-fundo: #e6f1e8; --tirado: #6e5f5b; --tirado-fundo: #f1ecea;
+}
+[data-projeto="commit-english"] {
+  --fundo: #ffffff; --fundo-elevado: #faf6f4; --fundo-elevado-2: #f1ecea; --borda: #e8deda;
+  --texto: #2b1e1c; --texto-suave: #5f504c; --texto-fraco: #6e5f5b;
+  --destaque: #9e2a1f; --destaque-escuro: #6e1d16; --destaque-fundo: rgba(158, 42, 31, 0.08); --destaque-contraste: #ffffff;
+  --shadow: 0 10px 30px -14px rgba(43, 30, 28, 0.25);
+}
+[data-projeto="commit-english"] .caso-titulo { letter-spacing: -0.02em; }
+[data-projeto="commit-english"] .caso-lateral-titulo,
+[data-projeto="commit-english"] .cartao-projeto-categoria { font-family: var(--codigo); font-weight: 500; letter-spacing: 0.04em; }
+/* Vinheta: a correção em diff */
+[data-projeto="commit-english"] .caso-vinheta {
+  display: block; position: absolute; top: 96px; right: 24px; width: 380px;
+  font-family: var(--codigo); font-size: 0.92rem; line-height: 1.5;
+  border: 1px solid var(--borda); border-radius: 2px; background: var(--fundo-elevado); overflow: hidden; pointer-events: none;
+}
+.caso-vinheta .dif-tira,
+.caso-vinheta .dif-poe { display: block; padding: 10px 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.caso-vinheta .dif-tira { background: var(--tirado-fundo); color: var(--tirado); text-decoration: line-through; }
+.caso-vinheta .dif-poe { background: var(--acerto-fundo); color: var(--acerto); }
+.caso-vinheta .dif-tira::before, .caso-vinheta .dif-poe::before { display: inline-block; width: 1.6ch; text-decoration: none; }
+.caso-vinheta .dif-tira::before { content: "-"; }
+.caso-vinheta .dif-poe::before { content: "+"; }
+@media (max-width: 1100px) { [data-projeto="commit-english"] .caso-vinheta { display: none; } }
+
+/* ============ Meu Bolso: preto com verde, app de finanças ============ */
+[data-projeto="meu-bolso"] {
+  --serifa: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --raio: 12px;
+  --peso-titulo: 800;
+  --faixa: radial-gradient(60% 100% at 50% 0%, var(--brilho), transparent 70%);
+  --faixa-altura: 620px;
+}
+[data-projeto="meu-bolso"] {
+  --fundo: #f6faf7; --fundo-elevado: #edf4ef; --fundo-elevado-2: #e3ede6; --borda: #d3e0d7;
+  --texto: #0e1a12; --texto-suave: #3e4f44; --texto-fraco: #55665b;
+  --destaque: #158c43; --destaque-escuro: #0f6e34; --destaque-fundo: rgba(21, 140, 67, 0.09); --destaque-contraste: #ffffff;
+  --brilho: rgba(44, 203, 113, 0.18);
+}
+[data-projeto="meu-bolso"] .caso-titulo { letter-spacing: -0.03em; }
+
+/* ============ Studify: caderno, azul-tinta e margem vermelha ============ */
+[data-projeto="studify"] {
+  --serifa: "Bricolage Grotesque", system-ui, sans-serif;
+  --ui: "Bricolage Grotesque", system-ui, sans-serif;
+  --raio: 8px;
+  --peso-titulo: 800;
+  --faixa:
+    linear-gradient(90deg, transparent var(--margem-x, 56px), var(--margem) var(--margem-x, 56px) calc(var(--margem-x, 56px) + 2px), transparent calc(var(--margem-x, 56px) + 2px)),
+    repeating-linear-gradient(to bottom, transparent 0 27px, var(--regua) 27px 28px);
+  --faixa-altura: 600px;
+}
+[data-projeto="studify"] {
+  --fundo: #f3efe6; --fundo-elevado: #fbf9f4; --fundo-elevado-2: #ece6da; --borda: #e4ded1;
+  --texto: #22201c; --texto-suave: #4a463f; --texto-fraco: #6a645a;
+  --destaque: #1f3a93; --destaque-escuro: #172c73; --destaque-fundo: rgba(31, 58, 147, 0.08); --destaque-contraste: #fbf9f4;
+  --regua: rgba(31, 58, 147, 0.1); --margem: rgba(200, 68, 47, 0.4);
+  --shadow: 0 14px 30px -16px rgba(34, 32, 28, 0.3);
+}
+[data-projeto="studify"] .caso-titulo { letter-spacing: -0.02em; }
+/* em tela estreita a margem do caderno vai para a borda, para não cortar o texto */
+@media (max-width: 900px) { [data-projeto="studify"] { --margem-x: 6px; } }
+
+/* ============ Mentes do Software: revista, tinta e vermelho de revisão ============ */
+[data-projeto="mentes-do-software"] {
+  --serifa: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+  --ui: "IBM Plex Serif", Georgia, serif;
+  --codigo: "IBM Plex Mono", "Courier New", monospace;
+  --raio: 0px;
+  --peso-titulo: 700;
+}
+[data-projeto="mentes-do-software"] {
+  --fundo: #ffffff; --fundo-elevado: #f4f4ef; --fundo-elevado-2: #ecede7; --borda: #dcddd5;
+  --texto: #1e2432; --texto-suave: #4a505e; --texto-fraco: #646a78;
+  --destaque: #b8282e; --destaque-escuro: #8f1f24; --destaque-fundo: rgba(184, 40, 46, 0.07); --destaque-contraste: #ffffff;
+  --shadow: none;
+}
+[data-projeto="mentes-do-software"] .caso-titulo { letter-spacing: -0.02em; line-height: 1; }
+[data-projeto="mentes-do-software"] .secao-titulo,
+[data-projeto="mentes-do-software"] .caso-subtitulo,
+[data-projeto="mentes-do-software"] .botao,
+[data-projeto="mentes-do-software"] .caso-lateral-titulo { font-family: var(--serifa); }
+[data-projeto="mentes-do-software"] .caso-cabecalho { padding-top: 104px; }
+/* filete duplo de capa de revista no topo */
+[data-projeto="mentes-do-software"] .caso-cabecalho::before {
+  content: ""; position: absolute; left: 24px; right: 24px; top: 40px; border-top: 4px double var(--texto);
+}
+/* selo da edição, como na capa da revista */
+[data-projeto="mentes-do-software"] .caso-vinheta {
+  display: grid; place-content: center; text-align: center; position: absolute; top: 88px; right: 40px;
+  width: 112px; aspect-ratio: 1; border-radius: 50%; background: var(--destaque); color: var(--destaque-contraste);
+  font-family: var(--serifa); line-height: 1.05; transform: rotate(-8deg); pointer-events: none;
+}
+.caso-vinheta .selo-n { font-size: 1.9rem; font-weight: 700; }
+.caso-vinheta .selo-d { font-size: 0.82rem; font-weight: 500; }
+@media (max-width: 900px) { [data-projeto="mentes-do-software"] .caso-vinheta { display: none; } }
+
+/* ============ BolsoEstágio: verde de planilha, números em fonte de código ============ */
+[data-projeto="bolsoestagio"] {
+  --serifa: "Space Grotesk", system-ui, sans-serif;
+  --ui: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --codigo: "JetBrains Mono", ui-monospace, monospace;
+  --raio: 10px;
+  --peso-titulo: 700;
+  --faixa: radial-gradient(var(--ponto) 1.2px, transparent 1.4px);
+  --faixa-tam: 20px 20px;
+}
+[data-projeto="bolsoestagio"] {
+  --fundo: #f4f5f3; --fundo-elevado: #ffffff; --fundo-elevado-2: #eef0ec; --borda: #d7dcd3;
+  --texto: #151816; --texto-suave: #3f473f; --texto-fraco: #4a524b;
+  --destaque: #15803d; --destaque-escuro: #166534; --destaque-fundo: rgba(21, 128, 61, 0.09); --destaque-contraste: #ffffff;
+  --ponto: #bcc9bd;
+}
+[data-projeto="bolsoestagio"] .caso-titulo { letter-spacing: -0.02em; }
+[data-projeto="bolsoestagio"] .caso-lateral-titulo,
+[data-projeto="bolsoestagio"] .cartao-projeto-categoria { font-family: var(--codigo); font-weight: 500; letter-spacing: 0.04em; }
+
+/* ============ Off Pilot: verde-escuro de painel, âmbar e o mascote laranja ============ */
+[data-projeto="offpilot"] {
+  --serifa: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --raio: 10px;
+  --peso-titulo: 800;
+  --faixa:
+    linear-gradient(var(--grade) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grade) 1px, transparent 1px);
+  --faixa-tam: 40px 40px;
+}
+[data-projeto="offpilot"] {
+  --fundo: #fbfcfa; --fundo-elevado: #f1f5f2; --fundo-elevado-2: #e7eee9; --borda: #d5e0d9;
+  --texto: #0d1411; --texto-suave: #3b4d44; --texto-fraco: #51655b;
+  --destaque: #b25a12; --destaque-escuro: #8e470d; --destaque-fundo: rgba(178, 90, 18, 0.09); --destaque-contraste: #ffffff;
+  --grade: rgba(70, 110, 90, 0.09);
+}
+[data-projeto="offpilot"] .caso-titulo { letter-spacing: -0.03em; }
+/* Vinheta: o interruptor "piloto automático: OFF" da capa do projeto */
+[data-projeto="offpilot"] .caso-vinheta {
+  display: inline-flex; align-items: center; gap: 10px; position: absolute; top: 100px; right: 24px;
+  padding: 10px 16px; border: 1px solid var(--borda); border-radius: 12px; background: var(--fundo-elevado);
+  font-size: 0.9rem; font-weight: 600; color: var(--texto); pointer-events: none;
+}
+.caso-vinheta .op-luz { width: 10px; height: 10px; border-radius: 50%; background: #4ade80; }
+.caso-vinheta .op-chave { display: inline-flex; align-items: center; gap: 8px; padding: 3px 10px 3px 3px; border-radius: 999px; background: #0d1411; border: 1px solid #26352d; }
+.caso-vinheta .op-chave i { width: 18px; height: 18px; border-radius: 50%; background: #e8efe9; }
+.caso-vinheta .op-chave b { font-size: 0.72rem; letter-spacing: 0.04em; color: #ffb547; }
+@media (max-width: 900px) { [data-projeto="offpilot"] .caso-vinheta { display: none; } }

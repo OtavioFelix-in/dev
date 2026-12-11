@@ -27,9 +27,9 @@ const verRaiz = (rel) => `?v=${Math.floor(statSync(join(RAIZ, rel)).mtimeMs / 10
 
 // Os estilos do site, na ordem em que valem (os de baixo vencem os de cima quando empatam).
 // Páginas de projeto carregam ainda as fontes, as regras comuns dos temas e o tema do próprio projeto.
-const CSS_SITE = ["tokens", "base", "cabecalho", "apresentacao", "botoes", "secoes", "projetos", "pagina-projeto", "contato", "rodape"];
+const CSS_SITE = ["estilo", "projetos"];
 const linksCss = (p, tema) =>
-  [...CSS_SITE.map((n) => `css/${n}.css`), ...(tema ? ["css/fontes-projetos.css", "css/temas/comum.css", `css/temas/${tema}.css`] : [])]
+  [...CSS_SITE.map((n) => `css/${n}.css`), ...(tema ? ["css/fontes-projetos.css", "css/temas.css"] : [])]
     .map((c) => `<link rel="stylesheet" href="${p}${c}${verRaiz(c)}">`)
     .join("\n");
 
@@ -80,6 +80,7 @@ ${linksCss(p, tema)}
       <a href="${p}index.html" data-en="Home">Início</a>
       <a href="${p}projetos.html"${ativo ? ' class="atual" aria-current="page"' : ""} data-en="Projects">Projetos</a>
       <a href="${p}contato.html" data-en="Contact">Contato</a>
+      <a href="https://otaviofelix-in.github.io/carreira/" data-en="Career ↗">Carreira ↗</a>
     </nav>
     <button id="botao-idioma" class="botao-idioma" aria-label="Switch language / Mudar idioma" title="PT / EN">
       <span id="botao-idioma-rotulo">EN</span>

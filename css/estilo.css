@@ -1,0 +1,516 @@
+/* ============ Tokens: cores, raio e larguras do site ============ */
+/* Uma marca só: destaque marrom.
+   --banco (azul-petróleo) é reservado a banco de dados: tags de SQL, PL/SQL e Oracle.
+   Os temas por projeto (css/temas/) redefinem estas mesmas variáveis. */
+
+/* Só existe o tema claro. (O escuro ficou para o site de carreira.) */
+:root {
+  --fundo: #ffffff;
+  --fundo-elevado: #faf8f5;
+  --fundo-elevado-2: #f2ede6;
+  --borda: #e4ddd3;
+
+  --texto: #1c1712;
+  --texto-suave: #55493c;
+  --texto-fraco: #6b5d4d;
+
+  --destaque: #9a5b28;
+  --destaque-escuro: #7a4720;
+  --destaque-fundo: rgba(154, 91, 40, 0.1);
+  --destaque-contraste: #ffffff;
+
+  --banco: #0b6079;
+  --banco-fundo: rgba(14, 116, 144, 0.1);
+
+  --raio-padrao: 8px;
+  --largura-max: 1180px;
+  --serifa: 'Fraunces', Georgia, serif;
+}
+
+@media (min-width: 1600px) {
+  :root { --largura-max: 1280px; }
+}
+
+/* ============ Base: reset, corpo da página e acessibilidade ============ */
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; }
+
+/* As entradas laterais não podem gerar rolagem horizontal */
+main { overflow-x: clip; }
+
+/* Transição entre páginas (js/transicao.js).
+   Só existe quando o JS roda (classe com-js no <html>); sem JS o conteúdo aparece direto. */
+.com-js body { opacity: 0; transition: opacity 0.22s ease; }
+.com-js body.pagina-carregada { opacity: 1; }
+.com-js body.pagina-saindo { opacity: 0; }
+
+/* Acessibilidade: foco visível e atalho para pular o cabeçalho */
+:focus-visible { outline: 2px solid var(--destaque); outline-offset: 3px; border-radius: 3px; }
+
+.pular-conteudo {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--destaque);
+  color: var(--destaque-contraste);
+  padding: 10px 16px;
+  z-index: 200;
+  border-radius: 0 0 8px 0;
+  font-weight: 600;
+}
+.pular-conteudo:focus { left: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .com-js body { opacity: 1; transition: none; }
+}
+
+/* ============ Cabeçalho: logo, links, botões de idioma e menu ============ */
+
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--fundo) 85%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--borda);
+}
+.cabecalho-miolo {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Assinatura OFS: o SVG vira máscara e a cor vem do tema (destaque), então serve a qualquer cor de destaque */
+.cabecalho-logo {
+  display: inline-flex;
+  align-items: center;
+  color: var(--destaque);
+  line-height: 0;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.cabecalho-logo:hover { color: var(--destaque-escuro); }
+.cabecalho-logo-marca {
+  display: block;
+  width: 44px;
+  height: 46px;
+  background: currentColor;
+  -webkit-mask: url(../assets/logo-ofs-nav.svg) center / contain no-repeat;
+  mask: url(../assets/logo-ofs-nav.svg) center / contain no-repeat;
+}
+
+.cabecalho-links {
+  display: flex;
+  gap: 26px;
+  margin-left: auto;
+}
+.cabecalho-links a {
+  position: relative;
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding-bottom: 2px;
+  transition: color 0.15s;
+}
+.cabecalho-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 0;
+  height: 1px;
+  background: var(--destaque);
+  transition: right 0.2s ease;
+}
+.cabecalho-links a:hover { color: var(--texto); }
+.cabecalho-links a:hover::after { right: 0; }
+.cabecalho-links a.atual { color: var(--texto); }
+.cabecalho-links a.atual::after { right: 0; background: var(--destaque-escuro); }
+
+.botao-idioma {
+  background: var(--fundo-elevado-2);
+  border: 1px solid var(--borda);
+  color: var(--texto-suave);
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.botao-idioma:hover { color: var(--destaque); border-color: var(--destaque-escuro); }
+.botao-idioma {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Botão do menu: só aparece no celular */
+.botao-menu {
+  display: none;
+  background: none;
+  border: none;
+  width: 36px;
+  height: 36px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.botao-menu span {
+  width: 20px;
+  height: 2px;
+  background: var(--texto);
+  border-radius: 2px;
+}
+
+@media (max-width: 1000px) {
+  .cabecalho-links { gap: 18px; }
+  .cabecalho-miolo { gap: 16px; }
+}
+
+@media (max-width: 760px) {
+  .cabecalho-miolo { padding: 10px 16px; gap: 12px; }
+  .cabecalho-logo-marca { width: 38px; height: 39px; }
+  .botao-menu { display: flex; }
+
+  /* No celular os links viram um painel que desce do cabeçalho */
+  .cabecalho-links {
+    position: fixed;
+    top: 62px;
+    left: 0;
+    right: 0;
+    background: var(--fundo-elevado);
+    border-bottom: 1px solid var(--borda);
+    flex-direction: column;
+    padding: 20px 24px;
+    gap: 16px;
+    transform: translateY(-120%);
+    transition: transform 0.25s ease;
+  }
+  .cabecalho-links.aberto { transform: translateY(0); }
+}
+
+/* ============ Apresentação: o topo da página inicial (foto, nome, cargo, botões) ============ */
+
+.apresentacao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 96px 24px 0;
+  /* O brilho atrás da foto não pode ser cortado onde o topo termina
+     (o overflow lateral já é contido em main) */
+  overflow: visible;
+}
+
+.apresentacao::before {
+  content: '';
+  position: absolute;
+  width: 520px; height: 520px;
+  left: -140px; top: -4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--destaque-fundo), transparent 68%);
+  pointer-events: none;
+}
+
+/* Foto à esquerda, texto à direita; a largura acompanha a das seções e a do cabeçalho */
+.apresentacao-miolo {
+  position: relative;
+  z-index: 1;
+  max-width: calc(var(--largura-max) - 48px);
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.apresentacao-foto {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--raio-padrao);
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fundo-elevado-2);
+}
+.apresentacao-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
+
+/* Se a foto não carregar, aparece a inicial no lugar (classe sem-foto, posta pelo onerror da imagem) */
+.apresentacao-foto-reserva {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 3rem;
+  color: var(--destaque);
+  background: var(--destaque-fundo);
+}
+.apresentacao-foto.sem-foto img { display: none; }
+.apresentacao-foto.sem-foto .apresentacao-foto-reserva { display: flex; }
+
+.apresentacao-sobretitulo {
+  color: var(--destaque);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+.apresentacao h1 {
+  font-family: var(--serifa);
+  font-size: clamp(2.6rem, 5.4vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+}
+.apresentacao-cargo {
+  color: var(--texto-suave);
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin: 0 0 18px;
+}
+.apresentacao-frase {
+  color: var(--texto-suave);
+  max-width: 56ch;
+  margin: 0 0 32px;
+  font-size: 1.02rem;
+}
+.apresentacao-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.apresentacao-acoes-centro { justify-content: center; }
+
+/* Entrada: cada linha do texto sobe e aparece, uma depois da outra */
+.apresentacao-texto > * { animation: subir 0.8s cubic-bezier(.2,.7,.2,1) both; }
+.apresentacao-texto > :nth-child(1) { animation-delay: .15s; }
+.apresentacao-texto > :nth-child(2) { animation-delay: .27s; }
+.apresentacao-texto > :nth-child(3) { animation-delay: .39s; }
+.apresentacao-texto > :nth-child(4) { animation-delay: .51s; }
+.apresentacao-texto > :nth-child(5) { animation-delay: .63s; }
+@keyframes subir {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 760px) {
+  .apresentacao { padding: 56px 20px 0; }
+  .apresentacao::before { display: none; }
+  .apresentacao-miolo {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    text-align: center;
+    justify-items: center;
+  }
+  .apresentacao-foto { max-width: 220px; }
+  .apresentacao-frase { margin-left: auto; margin-right: auto; }
+  .apresentacao-acoes { justify-content: center; gap: 8px; }
+  .apresentacao-acoes .botao:not(.botao-icone) { padding: 10px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apresentacao-texto > * { animation: none; }
+}
+
+/* ============ Botões ============ */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s, border-color 0.15s, opacity 0.15s;
+}
+.botao:hover { transform: translateY(-2px); }
+
+.botao-principal {
+  background: var(--destaque);
+  color: var(--destaque-contraste);
+}
+.botao-principal:hover { background: var(--destaque); opacity: 0.92; }
+
+.botao-vazado {
+  background: transparent;
+  border-color: var(--borda);
+  color: var(--texto);
+}
+.botao-vazado:hover { border-color: var(--destaque-escuro); }
+
+.botao-icone {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 4px;
+  background: var(--fundo-elevado-2);
+  border-color: var(--borda);
+  color: var(--texto-suave);
+  flex-shrink: 0;
+}
+.botao-icone:hover { color: var(--destaque); border-color: var(--destaque-escuro); }
+.botao-icone svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+.botao-grande { padding: 14px 28px; font-size: 1rem; margin-top: 8px; }
+
+/* No celular o tamanho do botão comum vale também para o grande (a regra vem depois dele) */
+@media (max-width: 760px) {
+  .botao { font-size: 0.88rem; padding: 10px 18px; }
+}
+
+/* ============ Seções: espaçamento, sobretítulo, título, textos de apoio e chamada final ============ */
+
+.secao {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+/* Páginas sem apresentação acima precisam de mais respiro no topo */
+.secao-primeira { padding-top: 72px; }
+
+.secao-sobretitulo {
+  position: relative;
+  display: inline-block;
+  color: var(--destaque);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+/* Número antes do sobretítulo, vindo do atributo data-num (ex.: "04 — QUALIFICAÇÕES") */
+.secao-sobretitulo[data-num]::before {
+  content: attr(data-num) " — ";
+  color: var(--texto-fraco);
+  font-weight: 700;
+}
+/* Linha que cresce ao lado do sobretítulo quando a seção aparece (classe visivel, de js/revelacao.js) */
+.secao-sobretitulo::after {
+  content: '';
+  display: inline-block;
+  width: 0; height: 1px;
+  margin-left: 10px; vertical-align: middle;
+  background: var(--destaque);
+  transition: width 0.8s ease 0.2s;
+}
+.visivel .secao-sobretitulo::after { width: 36px; }
+
+.secao-titulo {
+  position: relative;
+  padding-bottom: 14px;
+  font-family: var(--serifa);
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+}
+/* Traço que se desenha sob o título quando a seção aparece */
+.secao-titulo::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 56px; height: 3px; border-radius: 2px;
+  background: var(--destaque);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(.2,.7,.2,1) 0.3s;
+}
+.visivel .secao-titulo::after { transform: scaleX(1); }
+
+.secao-intro {
+  color: var(--texto-suave);
+  max-width: 680px;
+  margin: -8px 0 40px;
+}
+.secao-nota { color: var(--texto-suave); max-width: 52ch; margin: 0 0 28px; }
+.secao-mais { margin: 32px 0 0; }
+
+/* Chamada final: filete no topo e botões logo abaixo do texto */
+.secao-chamada { position: relative; }
+.secao-chamada::before { content: ""; position: absolute; top: 0; left: 24px; right: 24px; border-top: 1px solid var(--borda); }
+.secao-chamada .apresentacao-acoes { margin-top: 8px; }
+
+@media (max-width: 760px) {
+  .secao { padding: 48px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secao-titulo::after { transition: none; transform: scaleX(1); }
+  .secao-sobretitulo::after { transition: none; width: 36px; }
+}
+
+/* ============ Contato ============ */
+
+.secao-contato { text-align: center; }
+.secao-contato .secao-intro { margin-left: auto; margin-right: auto; }
+
+.contato-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+  text-align: left;
+}
+.contato-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--fundo-elevado);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-padrao);
+  padding: 16px 18px;
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.contato-item:hover { border-color: var(--destaque-escuro); transform: translateY(-2px); color: var(--destaque); }
+.contato-item svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--destaque); }
+
+/* ============ Rodapé ============ */
+
+.rodape {
+  text-align: center;
+  padding: 32px 24px 40px;
+  color: var(--texto-fraco);
+  font-size: 0.82rem;
+}
+.rodape-links { display: flex; justify-content: center; gap: 20px; margin: 10px 0 0; }
+.rodape-links a { color: var(--texto-suave); text-decoration: none; }
+.rodape-links a:hover { color: var(--destaque); }
