@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Capa do Diagnóstico-PC</title>
+<!-- Cena da capa em vídeo do Diagnóstico-PC: um terminal que roda o script, inclinado em 3D.
+     O texto é o exemplo do README do projeto (dados fictícios).
+     Nada anima sozinho: ferramentas/gravar-diagnostico-pc.py chama desenhar(t) a cada quadro. -->
+<style>
+  html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(900px 560px at 18% 12%, #f8f1e6 0%, transparent 70%),
+      radial-gradient(900px 600px at 90% 100%, #e8d9c3 0%, transparent 70%),
+      #efe5d5;
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  }
+  .cena { width: 1280px; height: 800px; display: flex; align-items: center; justify-content: center; perspective: 1800px; }
+  .janela {
+    width: 1040px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0e1b2e;
+    box-shadow: 0 50px 90px -30px rgba(40, 24, 8, .55), 0 18px 36px -18px rgba(40, 24, 8, .4), 0 0 0 1px rgba(255,255,255,.06) inset;
+    transform-style: preserve-3d;
+  }
+  .barra { height: 46px; display: flex; align-items: center; gap: 9px; padding: 0 20px; background: #16273f; color: #8ea3c2; font-size: 14px; font-weight: 600; }
+  .barra i { width: 13px; height: 13px; border-radius: 50%; background: #3a4a66; display: block; }
+  .barra span { margin-left: 10px; }
+  .barra em { margin-left: auto; font-style: normal; font-weight: 500; opacity: .8; }
+  pre {
+    margin: 0; padding: 24px 30px 30px; height: 504px; box-sizing: content-box;
+    font: 500 20px/31px "Cascadia Mono", Consolas, "Courier New", monospace;
+    color: #dbe5f3; white-space: pre; overflow: hidden;
+  }
+  .sec { color: #7fb4ff; font-weight: 700; }
+  .ok { color: #5fd38d; }
+  .at { color: #f2b544; }
+  .dim { color: #8ea3c2; }
+  .nota { font-weight: 800; color: #5fd38d; font-size: 24px; }
+  .cursor { background: #dbe5f3; color: #0e1b2e; }
+</style>
+</head>
+<body>
+<div class="cena">
+  <div class="janela" id="janela">
+    <div class="barra"><i></i><i></i><i></i><span>PowerShell</span><em>exemplo com dados fictícios</em></div>
+    <pre id="tela"></pre>
+  </div>
+</div>
+<script>
+  // Duração do laço, em segundos. O movimento é periódico, então o vídeo emenda sem salto.
+  var DURACAO = 9.0;
+  var COMANDO = "PS C:\\Diagnostico-PC> .\\Diagnostico.ps1";
+  var INICIO_SAIDA = 2.4;
+  var PASSO = 0.27; // intervalo entre linhas
+
+  function suave(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+  function pad3(n) { n = String(n); while (n.length < 3) n = " " + n; return n; }
+  function barra(final, p) {
+    var cheios = Math.round(20 * (final / 100) * p), s = "";
+    for (var i = 0; i < 20; i++) s += i < cheios ? "#" : ".";
+    return s;
+  }
+  function linhaBarra(nome, final, tt) {
+    var p = suave(tt / 0.9);
+    return "  " + (nome + "              ").slice(0, 14) + '<span class="ok">' + barra(final, p) + "</span> " +
+      pad3(Math.round(final * p)) + "/100";
+  }
+
+  // Cada linha do resultado: [instante em que aparece, função(tempo desde que apareceu)]
+  var LINHAS = [
+    function () { return '<span class="sec">=== DISCO ============================================================</span>'; },
+    function () { return '  <span class="ok">[OK     ]</span> Disco0 - SSD, 512,0 GB, saude: Healthy'; },
+    function () { return '  <span class="ok">[OK     ]</span> C: 200,0 GB livres de 400,0 GB (50% livre)'; },
+    function () { return ""; },
+    function () { return '<span class="sec">=== RESUMO ===========================================================</span>'; },
+    function (tt) { return linhaBarra("Disco", 100, tt); },
+    function (tt) { return linhaBarra("Estabilidade", 90, tt); },
+    function () { return ""; },
+    function (tt) {
+      var p = suave(tt / 0.9), n = Math.round(95 * p);
+      return '  <span class="nota">NOTA GERAL: ' + n + "/100" + (p >= 1 ? " - Saudavel" : "") + "</span>";
+    },
+    function () { return ""; },
+    function () { return "  O QUE FAZER (mais urgente primeiro):"; },
+    function () { return '  1. <span class="at">[ATENCAO]</span> Hardware: RAM: 16,0 GB no total, 3,0 GB livre (81% em uso)'; },
+    function () { return '       <span class="dim">-> Memoria quase cheia: pode causar lentidao.</span>'; },
+    function () { return ""; },
+    function () { return '  Total: <span class="ok">20 OK</span>  |  <span class="at">2 atencao</span>  |  0 critico(s)'; }
+  ];
+
+  function desenhar(t) {
+    var jan = document.getElementById("janela");
+    var w = 2 * Math.PI * t / DURACAO;
+
+    // Entrada e saída da janela (o fade nas pontas esconde a emenda do laço)
+    var entrada = suave(t / 0.6), saida = suave((DURACAO - t) / 0.4);
+    jan.style.opacity = Math.min(entrada, saida);
+
+    // Inclinação 3D que balança devagar
+    var ry = -12 + 6 * Math.sin(w), rx = 6 + 2 * Math.cos(w), ty = 14 * (1 - entrada) + 5 * Math.sin(w + 1);
+    jan.style.transform = "translateY(" + ty + "px) rotateY(" + ry + "deg) rotateX(" + rx + "deg)";
+
+    // Comando sendo digitado
+    var t0 = 0.7, cps = 26;
+    var n = Math.max(0, Math.min(COMANDO.length, Math.floor((t - t0) * cps)));
+    var saida_html = "";
+    var cursorLigado = Math.floor(t * 2.2) % 2 === 0;
+    var comando = COMANDO.slice(0, n).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    var visiveis = 0;
+    var linhas = [];
+    for (var i = 0; i < LINHAS.length; i++) {
+      var ini = INICIO_SAIDA + i * PASSO;
+      if (t >= ini) { linhas.push(LINHAS[i](t - ini)); visiveis++; }
+    }
+    var cur = '<span class="cursor"> </span>';
+    if (visiveis === 0) {
+      saida_html = comando + (cursorLigado ? cur : " ") + "\n";
+    } else {
+      saida_html = comando + "\n" + linhas.join("\n");
+      if (visiveis === LINHAS.length) saida_html += "\n" + (cursorLigado ? cur : " ");
+    }
+    document.getElementById("tela").innerHTML = saida_html;
+  }
+  window.desenhar = desenhar;
+  window.DURACAO = DURACAO;
+  desenhar(8.0);
+</script>
+</body>
+</html>

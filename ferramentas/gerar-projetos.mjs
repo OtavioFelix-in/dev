@@ -132,10 +132,20 @@ function cardProjeto(pr, p) {
 
 function cardOutro(o) {
   const links = (o.links || []).map((l) => linkExterno(l, "cartao-link")).join("");
-  return `      <article class="cartao-projeto cartao-projeto-simples" data-categoria="${o.categoria}">
-        <div class="cartao-projeto-corpo">
-          <svg class="cartao-icone" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="14" fill="${o.db ? "var(--banco-fundo)" : "var(--destaque-fundo)"}"/>${ICONES[o.icone]}</svg>
-          <div class="cartao-projeto-info"><span class="cartao-status" ${t(o.status)}</span><span class="cartao-projeto-categoria" ${t(nomeCat(o.categoria))}</span></div>
+  // Com capa (imagem e vídeo), o topo do cartão é a capa e leva ao primeiro link; sem capa, é só o ícone.
+  const topo = o.capa
+    ? `<a class="cartao-projeto-capa" href="${o.links[0].href}" target="_blank" rel="noopener" aria-label="${esc(o.nome)}">
+          ${capaMidia(o, "", 'loading="lazy" ')}
+        </a>
+        `
+    : "";
+  const icone = o.capa
+    ? ""
+    : `<svg class="cartao-icone" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="14" fill="${o.db ? "var(--banco-fundo)" : "var(--destaque-fundo)"}"/>${ICONES[o.icone]}</svg>
+          `;
+  return `      <article class="cartao-projeto${o.capa ? "" : " cartao-projeto-simples"}" data-categoria="${o.categoria}">
+        ${topo}<div class="cartao-projeto-corpo">
+          ${icone}<div class="cartao-projeto-info"><span class="cartao-status${o.recente ? " no-ar" : ""}" ${t(o.status)}</span><span class="cartao-projeto-categoria" ${t(nomeCat(o.categoria))}</span></div>
           <h3 data-en="${esc(o.nomeEn)}">${esc(o.nome)}</h3>
           <p ${t(o.resumo)}</p>
           <div class="cartao-tags">${o.tags.map((x) => `<span>${esc(x)}</span>`).join("")}</div>

@@ -292,4 +292,17 @@ export const outros = [
     resumo: ["Recepção, triagem e médico, com login por perfil e classificação de risco pelo Protocolo de Manchester.", "Reception, triage and doctor screens, with role-based login and Manchester Protocol risk rating."],
     links: [{ href: "https://github.com/OtavioFelix-in/Projeto-Integrador2", texto: ["Ver no GitHub", "View on GitHub"] }],
   },
+  {
+    slug: "diagnostico-pc", // dá o nome do vídeo e da imagem da capa em assets/projetos/
+    capa: "diagnostico-pc.jpg",
+    recente: true, // marca o cartão como o último projeto
+    nome: "Diagnóstico-PC",
+    nomeEn: "Diagnóstico-PC",
+    categoria: "apps",
+    status: ["Último projeto", "Latest project"],
+    tags: ["PowerShell", "Windows"],
+    icone: "terminal",
+    resumo: ["Script que faz o inventário de um PC Windows e dá nota de 0 a 100 em 8 áreas, com a lista do que fazer primeiro. Só lê, não altera nada.", "A script that inventories a Windows PC and scores 8 areas from 0 to 100, with a list of what to fix first. Read-only: it changes nothing."],
+    links: [{ href: "https://github.com/OtavioFelix-in/Diagnostico-PC", texto: ["Ver no GitHub", "View on GitHub"] }],
+  },
 ];
