@@ -1,11 +1,11 @@
 /* Tema do projeto: ao entrar na página, o site veste a identidade dele.
    Tudo é escopado por [data-projeto="meu-bolso"] no <html> e redefine só as variáveis do site
-   (cores, fontes, raio), então o resto do CSS acompanha sozinho. Tem versão clara e escura.
+   (cores, fontes, raio), então o resto do CSS acompanha sozinho.
    Cores e fontes vêm do CSS do próprio projeto.
    Variáveis próprias: --raio (cantos), --peso-titulo, --ui (texto), --serifa (títulos), --codigo.
    Carregado depois de comum.css e das fontes (fontes-projetos.css). */
 
-/* ============ Meu Bolso: preto com verde, app de finanças em modo escuro ============ */
+/* ============ Meu Bolso: preto com verde, app de finanças ============ */
 [data-projeto="meu-bolso"] {
   --serifa: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   --ui: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -14,14 +14,7 @@
   --faixa: radial-gradient(60% 100% at 50% 0%, var(--brilho), transparent 70%);
   --faixa-altura: 620px;
 }
-[data-projeto="meu-bolso"][data-tema="dark"] {
-  --fundo: #050605; --fundo-elevado: #101113; --fundo-elevado-2: #18181b; --borda: #2a2a2e;
-  --texto: #ededef; --texto-suave: #b4b4ba; --texto-fraco: #8e8e93;
-  --destaque: #39cc71; --destaque-escuro: #2aa85d; --destaque-fundo: rgba(57, 204, 113, 0.12); --destaque-contraste: #04130a;
-  --brilho: rgba(57, 204, 113, 0.2);
-  --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.7);
-}
-[data-projeto="meu-bolso"][data-tema="light"] {
+[data-projeto="meu-bolso"] {
   --fundo: #f6faf7; --fundo-elevado: #edf4ef; --fundo-elevado-2: #e3ede6; --borda: #d3e0d7;
   --texto: #0e1a12; --texto-suave: #3e4f44; --texto-fraco: #55665b;
   --destaque: #158c43; --destaque-escuro: #0f6e34; --destaque-fundo: rgba(21, 140, 67, 0.09); --destaque-contraste: #ffffff;

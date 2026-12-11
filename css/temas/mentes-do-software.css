@@ -1,6 +1,6 @@
 /* Tema do projeto: ao entrar na página, o site veste a identidade dele.
    Tudo é escopado por [data-projeto="mentes-do-software"] no <html> e redefine só as variáveis do site
-   (cores, fontes, raio), então o resto do CSS acompanha sozinho. Tem versão clara e escura.
+   (cores, fontes, raio), então o resto do CSS acompanha sozinho.
    Cores e fontes vêm do CSS do próprio projeto.
    Variáveis próprias: --raio (cantos), --peso-titulo, --ui (texto), --serifa (títulos), --codigo.
    Carregado depois de comum.css e das fontes (fontes-projetos.css). */
@@ -13,16 +13,11 @@
   --raio: 0px;
   --peso-titulo: 700;
 }
-[data-projeto="mentes-do-software"][data-tema="light"] {
+[data-projeto="mentes-do-software"] {
   --fundo: #ffffff; --fundo-elevado: #f4f4ef; --fundo-elevado-2: #ecede7; --borda: #dcddd5;
   --texto: #1e2432; --texto-suave: #4a505e; --texto-fraco: #646a78;
   --destaque: #b8282e; --destaque-escuro: #8f1f24; --destaque-fundo: rgba(184, 40, 46, 0.07); --destaque-contraste: #ffffff;
   --shadow: none;
-}
-[data-projeto="mentes-do-software"][data-tema="dark"] {
-  --fundo: #14171e; --fundo-elevado: #1b1f28; --fundo-elevado-2: #232833; --borda: #343a47;
-  --texto: #eceef0; --texto-suave: #b9bdc8; --texto-fraco: #9aa0ad;
-  --destaque: #f0777d; --destaque-escuro: #d85a61; --destaque-fundo: rgba(240, 119, 125, 0.12); --destaque-contraste: #14171e;
 }
 [data-projeto="mentes-do-software"] .caso-titulo { letter-spacing: -0.02em; line-height: 1; }
 [data-projeto="mentes-do-software"] .secao-titulo,

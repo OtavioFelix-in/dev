@@ -94,7 +94,6 @@ export const projetos = [
   {
     slug: "meu-bolso",
     tema: "meu-bolso",
-    escuro: true, // o app é escuro: abre no escuro quando o visitante não escolheu
     nome: "Meu Bolso",
     categoria: "apps",
     status: ["Lançado", "Launched"],
@@ -132,7 +131,6 @@ export const projetos = [
   {
     slug: "offpilot",
     tema: "offpilot",
-    escuro: true,
     vinheta: '<span class="op-luz"></span>piloto automático<span class="op-chave"><i></i><b>OFF</b></span>',
     nome: "Off Pilot",
     categoria: "ia",

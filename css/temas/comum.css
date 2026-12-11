@@ -1,11 +1,10 @@
 /* Regras comuns a todos os temas de projeto. O tema de cada projeto fica em css/temas/<projeto>.css.
-   Projetos nativos em escuro (Meu Bolso, Off Pilot) abrem no escuro quando o visitante ainda não escolheu um tema. */
+   O site só tem o tema claro; cada tema de projeto define as cores claras dele. */
 
 [data-projeto] body { font-family: var(--ui); }
 [data-projeto] .botao,
 [data-projeto] .cartao-status,
 [data-projeto] .cartao-tags span,
-[data-projeto] .botao-tema,
 [data-projeto] .botao-idioma,
 [data-projeto] .caso-lateral,
 [data-projeto] .caso-capa img,

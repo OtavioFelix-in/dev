@@ -1,6 +1,6 @@
 /* Tema do projeto: ao entrar na página, o site veste a identidade dele.
    Tudo é escopado por [data-projeto="bolsoestagio"] no <html> e redefine só as variáveis do site
-   (cores, fontes, raio), então o resto do CSS acompanha sozinho. Tem versão clara e escura.
+   (cores, fontes, raio), então o resto do CSS acompanha sozinho.
    Cores e fontes vêm do CSS do próprio projeto.
    Variáveis próprias: --raio (cantos), --peso-titulo, --ui (texto), --serifa (títulos), --codigo.
    Carregado depois de comum.css e das fontes (fontes-projetos.css). */
@@ -15,17 +15,11 @@
   --faixa: radial-gradient(var(--ponto) 1.2px, transparent 1.4px);
   --faixa-tam: 20px 20px;
 }
-[data-projeto="bolsoestagio"][data-tema="light"] {
+[data-projeto="bolsoestagio"] {
   --fundo: #f4f5f3; --fundo-elevado: #ffffff; --fundo-elevado-2: #eef0ec; --borda: #d7dcd3;
   --texto: #151816; --texto-suave: #3f473f; --texto-fraco: #4a524b;
   --destaque: #15803d; --destaque-escuro: #166534; --destaque-fundo: rgba(21, 128, 61, 0.09); --destaque-contraste: #ffffff;
   --ponto: #bcc9bd;
-}
-[data-projeto="bolsoestagio"][data-tema="dark"] {
-  --fundo: #101512; --fundo-elevado: #181e1a; --fundo-elevado-2: #1f2722; --borda: #2f3a33;
-  --texto: #e8ede9; --texto-suave: #a9b5ab; --texto-fraco: #8e9b91;
-  --destaque: #4ade80; --destaque-escuro: #2fb862; --destaque-fundo: rgba(74, 222, 128, 0.14); --destaque-contraste: #052e16;
-  --ponto: #2b3a30;
 }
 [data-projeto="bolsoestagio"] .caso-titulo { letter-spacing: -0.02em; }
 [data-projeto="bolsoestagio"] .caso-lateral-titulo,

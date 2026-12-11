@@ -119,12 +119,11 @@
   font-size: 0.72rem;
   font-weight: 600;
   background: var(--destaque-fundo);
-  color: var(--destaque);
+  /* o marrom de texto fica um degrau mais escuro para fechar 4,5:1 de contraste sobre a tinta clara */
+  color: var(--destaque-escuro);
   padding: 4px 10px;
   border-radius: 3px;
 }
-/* Tags sobre tinta clara: o marrom de texto escurece um degrau para fechar 4,5:1 de contraste */
-[data-tema="light"] .cartao-tags span { color: var(--destaque-escuro); }
 
 .cartao-link {
   margin-top: auto;

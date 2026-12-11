@@ -1,6 +1,6 @@
 /* Tema do projeto: ao entrar na página, o site veste a identidade dele.
    Tudo é escopado por [data-projeto="offpilot"] no <html> e redefine só as variáveis do site
-   (cores, fontes, raio), então o resto do CSS acompanha sozinho. Tem versão clara e escura.
+   (cores, fontes, raio), então o resto do CSS acompanha sozinho.
    Cores e fontes vêm do CSS do próprio projeto.
    Variáveis próprias: --raio (cantos), --peso-titulo, --ui (texto), --serifa (títulos), --codigo.
    Carregado depois de comum.css e das fontes (fontes-projetos.css). */
@@ -16,14 +16,7 @@
     linear-gradient(90deg, var(--grade) 1px, transparent 1px);
   --faixa-tam: 40px 40px;
 }
-[data-projeto="offpilot"][data-tema="dark"] {
-  --fundo: #0d1411; --fundo-elevado: #131c17; --fundo-elevado-2: #1b2721; --borda: #26352d;
-  --texto: #eaf2ee; --texto-suave: #b4c7bd; --texto-fraco: #8fb3a3;
-  --destaque: #ffb547; --destaque-escuro: #d99a33; --destaque-fundo: rgba(255, 181, 71, 0.12); --destaque-contraste: #1a1205;
-  --grade: rgba(143, 179, 163, 0.09);
-  --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.7);
-}
-[data-projeto="offpilot"][data-tema="light"] {
+[data-projeto="offpilot"] {
   --fundo: #fbfcfa; --fundo-elevado: #f1f5f2; --fundo-elevado-2: #e7eee9; --borda: #d5e0d9;
   --texto: #0d1411; --texto-suave: #3b4d44; --texto-fraco: #51655b;
   --destaque: #b25a12; --destaque-escuro: #8e470d; --destaque-fundo: rgba(178, 90, 18, 0.09); --destaque-contraste: #ffffff;

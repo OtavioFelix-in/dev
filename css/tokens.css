@@ -1,32 +1,10 @@
 /* ============ Tokens: cores, raio e larguras do site ============ */
-/* Uma marca só nos dois temas: destaque marrom/âmbar.
-   --banco (azul-petróleo) é reservado, nos dois temas, a banco de dados: tags de SQL, PL/SQL e Oracle.
+/* Uma marca só: destaque marrom.
+   --banco (azul-petróleo) é reservado a banco de dados: tags de SQL, PL/SQL e Oracle.
    Os temas por projeto (css/temas/) redefinem estas mesmas variáveis. */
 
+/* Só existe o tema claro. (O escuro ficou para o site de carreira.) */
 :root {
-  --fundo: #15110d;
-  --fundo-elevado: #1d1813;
-  --fundo-elevado-2: #251f19;
-  --borda: #3a3128;
-
-  --texto: #f4ede3;
-  --texto-suave: #c3b6a6;
-  --texto-fraco: #a09282;
-
-  --destaque: #e0a36a;
-  --destaque-escuro: #b57a3f;
-  --destaque-fundo: rgba(224, 163, 106, 0.14);
-  --destaque-contraste: #1a120a;
-
-  --banco: #8fcfdc;
-  --banco-fundo: rgba(143, 207, 220, 0.14);
-
-  --raio-padrao: 8px;
-  --largura-max: 1180px;
-  --serifa: 'Fraunces', Georgia, serif;
-}
-
-[data-tema="light"] {
   --fundo: #ffffff;
   --fundo-elevado: #faf8f5;
   --fundo-elevado-2: #f2ede6;
@@ -43,6 +21,10 @@
 
   --banco: #0b6079;
   --banco-fundo: rgba(14, 116, 144, 0.1);
+
+  --raio-padrao: 8px;
+  --largura-max: 1180px;
+  --serifa: 'Fraunces', Georgia, serif;
 }
 
 @media (min-width: 1600px) {

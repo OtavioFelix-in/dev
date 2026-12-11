@@ -1,4 +1,4 @@
-/* ============ Cabeçalho: logo, links, botões de tema, idioma e menu ============ */
+/* ============ Cabeçalho: logo, links, botões de idioma e menu ============ */
 
 .cabecalho {
   position: sticky;
@@ -17,7 +17,7 @@
   gap: 24px;
 }
 
-/* Assinatura OFS: o SVG vira máscara e a cor vem do tema (destaque), então serve ao claro e ao escuro */
+/* Assinatura OFS: o SVG vira máscara e a cor vem do tema (destaque), então serve a qualquer cor de destaque */
 .cabecalho-logo {
   display: inline-flex;
   align-items: center;
@@ -65,8 +65,7 @@
 .cabecalho-links a.atual { color: var(--texto); }
 .cabecalho-links a.atual::after { right: 0; background: var(--destaque-escuro); }
 
-/* Botões quadrados de tema e idioma */
-.botao-tema,
+/* Botão quadrado do idioma */
 .botao-idioma {
   background: var(--fundo-elevado-2);
   border: 1px solid var(--borda);
@@ -80,19 +79,12 @@
   cursor: pointer;
   transition: color 0.15s, border-color 0.15s;
 }
-.botao-tema:hover,
 .botao-idioma:hover { color: var(--destaque); border-color: var(--destaque-escuro); }
-.botao-tema svg { width: 18px; height: 18px; flex-shrink: 0; }
 .botao-idioma {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
-
-/* O botão de tema mostra o sol no escuro e a lua no claro */
-#icone-lua { display: none; }
-[data-tema="light"] #icone-sol { display: none; }
-[data-tema="light"] #icone-lua { display: block; }
 
 /* Botão do menu: só aparece no celular */
 .botao-menu {

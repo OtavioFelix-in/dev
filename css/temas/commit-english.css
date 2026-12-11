@@ -1,6 +1,6 @@
 /* Tema do projeto: ao entrar na página, o site veste a identidade dele.
    Tudo é escopado por [data-projeto="commit-english"] no <html> e redefine só as variáveis do site
-   (cores, fontes, raio), então o resto do CSS acompanha sozinho. Tem versão clara e escura.
+   (cores, fontes, raio), então o resto do CSS acompanha sozinho.
    Cores e fontes vêm do CSS do próprio projeto.
    Variáveis próprias: --raio (cantos), --peso-titulo, --ui (texto), --serifa (títulos), --codigo.
    Carregado depois de comum.css e das fontes (fontes-projetos.css). */
@@ -14,17 +14,11 @@
   --peso-titulo: 700;
   --acerto: #2e6a3e; --acerto-fundo: #e6f1e8; --tirado: #6e5f5b; --tirado-fundo: #f1ecea;
 }
-[data-projeto="commit-english"][data-tema="light"] {
+[data-projeto="commit-english"] {
   --fundo: #ffffff; --fundo-elevado: #faf6f4; --fundo-elevado-2: #f1ecea; --borda: #e8deda;
   --texto: #2b1e1c; --texto-suave: #5f504c; --texto-fraco: #6e5f5b;
   --destaque: #9e2a1f; --destaque-escuro: #6e1d16; --destaque-fundo: rgba(158, 42, 31, 0.08); --destaque-contraste: #ffffff;
   --shadow: 0 10px 30px -14px rgba(43, 30, 28, 0.25);
-}
-[data-projeto="commit-english"][data-tema="dark"] {
-  --fundo: #1f1715; --fundo-elevado: #2a201d; --fundo-elevado-2: #2f2624; --borda: #3d302c;
-  --texto: #f3e9e6; --texto-suave: #c2b2ad; --texto-fraco: #b8a8a3;
-  --destaque: #e0796a; --destaque-escuro: #c9604f; --destaque-fundo: rgba(224, 121, 106, 0.14); --destaque-contraste: #1f1715;
-  --acerto: #9ad3a6; --acerto-fundo: #1e3324; --tirado: #b8a8a3; --tirado-fundo: #2f2624;
 }
 [data-projeto="commit-english"] .caso-titulo { letter-spacing: -0.02em; }
 [data-projeto="commit-english"] .caso-lateral-titulo,

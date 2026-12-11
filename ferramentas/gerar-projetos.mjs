@@ -43,15 +43,14 @@ function capaMidia(pr, p, extra = "") {
   return `<video class="capa-video" src="${p}assets/projetos/${pr.slug}.mp4${ver(pr.slug + ".mp4")}" poster="${img}" muted loop playsinline preload="none" aria-hidden="true" width="1000" height="625"></video>`;
 }
 
-function cabeca({ p, titulo, desc, url, imagem, ativo, tema, escuro }) {
+function cabeca({ p, titulo, desc, url, imagem, ativo, tema }) {
   return `<!DOCTYPE html>
-<html lang="pt-BR" data-tema="${escuro ? "dark" : "light"}"${tema ? ` data-projeto="${tema}"` : ""}>
+<html lang="pt-BR"${tema ? ` data-projeto="${tema}"` : ""}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>document.documentElement.classList.add("com-js")</script>
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#15110d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 <title data-en="${esc(titulo[1])}">${esc(titulo[0])}</title>
 <meta name="description" content="${esc(desc[0])}" data-en-content="${esc(desc[1])}">
 <meta property="og:site_name" content="Otávio Felix da Silva">
@@ -84,10 +83,6 @@ ${linksCss(p, tema)}
     </nav>
     <button id="botao-idioma" class="botao-idioma" aria-label="Switch language / Mudar idioma" title="PT / EN">
       <span id="botao-idioma-rotulo">EN</span>
-    </button>
-    <button id="botao-tema" class="botao-tema" aria-label="Alternar tema claro/escuro" title="Alternar tema">
-      <svg id="icone-sol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      <svg id="icone-lua" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
     </button>
     <button id="botao-menu" class="botao-menu" aria-label="Abrir menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -218,7 +213,6 @@ function paginaProjeto(pr) {
     imagem: `${URL_SITE}assets/projetos/${pr.capa}`,
     ativo: true,
     tema: pr.tema,
-    escuro: pr.escuro,
   }) + `
 <main id="conteudo">
 
