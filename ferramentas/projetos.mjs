@@ -51,7 +51,7 @@ export const projetos = [
       { parte: "testes/", oque: ["Compara a física com exemplos resolvidos do livro OpenStax University Physics.", "Checks the physics against worked examples from the OpenStax University Physics book."] },
     ],
     destaque: ["Os testes acharam uma diferença no próprio livro: no exemplo 9.16 (centro de massa Terra–Lua), o livro imprime 4,64×10⁶ m e, com os mesmos dados, a conta dá 4,65×10⁶ m. O site tem uma página explicando o que foi conferido.", "The tests found a difference in the book itself: in example 9.16 (Earth–Moon center of mass), the book prints 4.64×10⁶ m and, with the same data, the math gives 4.65×10⁶ m. The site has a page explaining what was checked."],
-    como: ["Feito com o Claude Code. Eu defini o que o site ensina e como cada tela se comporta, exigi que toda conta fosse conferida contra o livro e testei as lições; o código foi escrito pela IA.", "Built with Claude Code. I defined what the site teaches and how each screen behaves, required every calculation to be checked against the book and tested the lessons; the code was written by the AI."],
+    como: ["Feito com o Claude Code. Eu defini o que o site ensina e como cada tela se comporta, exigi que toda conta fosse conferida contra o livro e testei as lições.", "Built with Claude Code. I defined what the site teaches and how each screen behaves, required every calculation to be checked against the book and tested the lessons."],
   },
   {
     slug: "commit-english",
@@ -89,7 +89,7 @@ export const projetos = [
       { parte: "audio/", oque: ["Áudios gerados uma vez com o Piper, uma voz neural que roda offline.", "Audio generated once with Piper, a neural voice that runs offline."] },
     ],
     destaque: ["Os testes rodam a cada push no GitHub Actions e o site só é publicado se passarem. Eles conferem, por exemplo, que todo áudio usado existe e que a voz em português nunca lê uma palavra em inglês.", "Tests run on every push with GitHub Actions and the site is only published if they pass. They check, for example, that every audio file used exists and that the Portuguese voice never reads an English word."],
-    como: ["Feito com o Claude Code. Eu defini o método das aulas, o jeito de corrigir e o que cada passo precisa ter, e testei as aulas; o código foi escrito pela IA.", "Built with Claude Code. I defined the teaching method, how corrections work and what each step needs, and tested the lessons; the code was written by the AI."],
+    como: ["Feito com o Claude Code. Eu defini o método das aulas, o jeito de corrigir e o que cada passo precisa ter, e testei as aulas.", "Built with Claude Code. I defined the teaching method, how corrections work and what each step needs, and tested the lessons."],
   },
   {
     slug: "meu-bolso",
@@ -126,7 +126,7 @@ export const projetos = [
       { parte: "react-native-svg", oque: ["Gráficos desenhados pelo próprio app, sem biblioteca de gráficos.", "Charts drawn by the app itself, with no chart library."] },
     ],
     destaque: ["Lançado em outubro de 2026, com site, vídeo de 60 segundos e APK público.", "Launched in October 2026, with a site, a 60-second video and a public APK."],
-    como: ["Feito com o Claude Code. A ideia, as regras de cada tela e os testes no meu próprio dia a dia são meus; o código foi escrito pela IA.", "Built with Claude Code. The idea, the rules for each screen and the testing in my own daily life are mine; the code was written by the AI."],
+    como: ["Feito com o Claude Code. A ideia, as regras de cada tela e os testes no meu próprio dia a dia são meus.", "Built with Claude Code. The idea, the rules for each screen and the testing in my own daily life are mine."],
   },
   {
     slug: "offpilot",
@@ -163,7 +163,7 @@ export const projetos = [
       { parte: "revisao", oque: ["Revisa uma tela pronta e lista os problemas por gravidade.", "Reviews a finished screen and lists problems by severity."] },
     ],
     destaque: ["Você só chama um comando, /offpilot:criar. Por dentro, ele usa as seis partes, cada uma na hora certa. Está publicado na Agensi, um marketplace de skills.", "You only call one command, /offpilot:criar. Inside, it uses the six parts, each at the right time. It's published on Agensi, a skills marketplace."],
-    como: ["Nasceu do meu próprio uso do Claude Code. Eu defini o problema, as regras de cada parte e testei em projetos reais, como este site; a IA escreveu as skills.", "It came from my own use of Claude Code. I defined the problem, the rules for each part and tested it on real projects, like this site; the AI wrote the skills."],
+    como: ["Nasceu do meu próprio uso do Claude Code. Eu defini o problema, as regras de cada parte e testei em projetos reais, como este site.", "It came from my own use of Claude Code. I defined the problem, the rules for each part and tested it on real projects, like this site."],
   },
   {
     slug: "studify",
@@ -198,7 +198,7 @@ export const projetos = [
       { parte: "expo-notifications", oque: ["Lembretes locais que tocam com o app fechado.", "Local reminders that fire with the app closed."] },
     ],
     destaque: null,
-    como: ["Feito com o Claude Code. A ideia, as regras de cada tela e os testes são meus; o código foi escrito pela IA.", "Built with Claude Code. The idea, the rules for each screen and the testing are mine; the code was written by the AI."],
+    como: ["Feito com o Claude Code. A ideia, as regras de cada tela e os testes são meus.", "Built with Claude Code. The idea, the rules for each screen and the testing are mine."],
   },
   {
     slug: "mentes-do-software",
@@ -232,7 +232,7 @@ export const projetos = [
       { parte: "fotos/", oque: ["Retratos do Wikimedia Commons, com licença livre e créditos no expediente.", "Portraits from Wikimedia Commons, freely licensed and credited."] },
     ],
     destaque: null,
-    como: ["Feita com o Claude Code. Eu escolhi o tema, as escolas e a estrutura da revista e revisei o texto; a IA escreveu o código e o rascunho.", "Built with Claude Code. I picked the topic, the schools and the magazine's structure and reviewed the text; the AI wrote the code and the draft."],
+    como: ["Feita com o Claude Code. Eu escolhi o tema, as escolas e a estrutura da revista e revisei o texto.", "Built with Claude Code. I picked the topic, the schools and the magazine's structure and reviewed the text."],
   },
   {
     slug: "bolsoestagio",
@@ -265,7 +265,7 @@ export const projetos = [
       { parte: "Chart.js", oque: ["Desenha os gráficos; funciona até sem internet.", "Draws the charts; works even offline."] },
     ],
     destaque: ["O que mais aprendi: a qualidade do resultado depende de como você escreve o pedido. Quanto mais claro para quem era o app e o que ele tinha que fazer, melhor ficava.", "What I learned most: the result depends on how you write the request. The clearer I was about who the app was for and what it had to do, the better it got."],
-    como: ["100% vibe coding: não abri o código. O trabalho foi escrever o pedido, testar e reescrever.", "100% vibe coding: I didn't open the code. The work was writing the request, testing and rewriting."],
+    como: ["A proposta do workshop era construir só conversando com o Google AI Studio. Meu papel foi escrever os pedidos, testar e corrigir o rumo.", "The workshop's goal was to build it only by talking to Google AI Studio. My part was writing the requests, testing and steering it."],
   },
 ];
 
