@@ -18,6 +18,15 @@ export function iniciarTransicao() {
     document.body.classList.add("pagina-carregada");
   });
 
+  // Ao voltar ou avançar pelo navegador, a página pode vir da memória (bfcache) ainda com a
+  // classe "pagina-saindo", ou seja, invisível. Aqui ela volta a aparecer.
+  window.addEventListener("pageshow", (evento) => {
+    if (evento.persisted || document.body.classList.contains("pagina-saindo")) {
+      document.body.classList.remove("pagina-saindo");
+      document.body.classList.add("pagina-carregada");
+    }
+  });
+
   document.addEventListener("click", (evento) => {
     const link = evento.target.closest("a");
     if (!link || !ehLinkDePaginaInterna(link)) return;
