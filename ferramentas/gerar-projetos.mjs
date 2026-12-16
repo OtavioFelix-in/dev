@@ -149,6 +149,23 @@ function cardOutro(o) {
       </article>`;
 }
 
+// Cartão grande do projeto mais recente, no topo da lista da inicial.
+function cardDestaque(o) {
+  const links = (o.links || []).map((l) => linkExterno(l, "cartao-link")).join("");
+  return `    <article class="destaque-projeto">
+      <a class="destaque-capa" href="${o.links[0].href}" target="_blank" rel="noopener" aria-label="${esc(o.nome)}">
+        ${capaMidia(o, "", 'loading="lazy" ')}
+      </a>
+      <div class="destaque-corpo">
+        <div class="cartao-projeto-info"><span class="cartao-status no-ar" ${t(o.status)}</span><span class="cartao-projeto-categoria" ${t(nomeCat(o.categoria))}</span></div>
+        <h3 data-en="${esc(o.nomeEn)}">${esc(o.nome)}</h3>
+        <p ${t(o.resumo)}</p>
+        <div class="cartao-tags">${o.tags.map((x) => `<span>${esc(x)}</span>`).join("")}</div>
+        <div class="cartao-links">${links}</div>
+      </div>
+    </article>`;
+}
+
 // ---------- projetos.html ----------
 function paginaLista() {
   const p = "";
@@ -278,7 +295,7 @@ ${pr.destaque ? `      <p class="caso-destaque" ${t(pr.destaque)}</p>` : ""}
 
 // ---------- index.html: cards em destaque e corpo da inicial ----------
 // O hero e o cabeçalho ficam em index.html; o corpo vem de ferramentas/home-corpo.html.
-const DESTAQUES = ["prumo", "commit-english", "meu-bolso", "studify", "offpilot", "mentes-do-software"];
+const DESTAQUES = ["meu-bolso", "offpilot", "prumo"];
 function trocar(html, marca, miolo) {
   const ini = `<!--${marca}:inicio-->`;
   const fim = `<!--${marca}:fim-->`;
@@ -291,7 +308,9 @@ function paginaInicio() {
   const caminho = join(RAIZ, "index.html");
   let html = readFileSync(caminho, "utf8");
   const cards = DESTAQUES.map((slug) => cardProjeto(projetos.find((x) => x.slug === slug), "")).join("\n");
-  const corpo = trocar(readFileSync(join(RAIZ, "ferramentas", "home-corpo.html"), "utf8"), "PROJETOS", cards);
+  const destaque = cardDestaque(outros.find((x) => x.recente));
+  let corpo = trocar(readFileSync(join(RAIZ, "ferramentas", "home-corpo.html"), "utf8"), "PROJETOS", cards);
+  corpo = trocar(corpo, "DESTAQUE", destaque);
   html = trocar(html, "HOME", corpo.replace(/^\n+|\n+$/g, ""));
   writeFileSync(caminho, html);
 }

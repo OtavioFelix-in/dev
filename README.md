@@ -42,7 +42,7 @@
 
 Uma vitrine em um link só, para colar no LinkedIn, no currículo e no GitHub: **o que eu penso, o que já coloquei no ar e como falar comigo** para conversar ou construir algo junto. Cada projeto tem a sua página, com a ideia, o que ele faz e como funciona por dentro.
 
-Os projetos são feitos com IA (Claude Code) e também programando. O site mostra a ideia, as decisões, os testes e a publicação, que são a minha parte.
+O site mostra a ideia de cada projeto, as decisões, os testes e a publicação, que são a minha parte.
 
 A minha trajetória (experiência, qualificações e eventos) fica no site irmão, o [carreira](https://github.com/OtavioFelix-in/carreira).
 
@@ -50,7 +50,7 @@ A minha trajetória (experiência, qualificações e eventos) fica no site irmã
 
 | Página | O que tem |
 |---|---|
-| **Início** | apresentação, os projetos em destaque com capa animada e o convite para conversar |
+| **Início** | apresentação com o selo "Aberto a estágio e vaga júnior", o projeto mais recente em destaque, três projetos com capa animada e cartões de contato (e-mail, LinkedIn, currículo e o atalho para a carreira) |
 | **Projetos** | todos os projetos com capa, filtro por tipo (apps, sites que ensinam, ferramentas com IA, faculdade) e os que não têm página própria (SCPTI, Atendimentos de Pronto Socorro e Diagnóstico-PC, o mais recente) |
 | **Uma página por projeto** | Prumo, Commit English, Meu Bolso, Studify, Off Pilot, Mentes do Software e BolsoEstágio: a ideia, o que faz, como funciona por dentro e como foi feito |
 | **Contato** | e-mail, LinkedIn, GitHub e currículo em PDF (português e inglês) |
@@ -86,7 +86,7 @@ Os temas ficam em `css/temas.css` (as regras comuns e um bloco por projeto).
 
 ## Design
 
-Uma marca só no site: bege e marrom, com **um** acento. Hierarquia por peso e espaço, não por enfeite; nenhum número ou depoimento inventado.
+Uma marca só no site: bege e marrom, com **um** acento. Hierarquia por peso e espaço, não por enfeite.
 
 | | Cor |
 |---|---|

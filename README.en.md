@@ -44,7 +44,7 @@ A showcase behind a single link, to paste into LinkedIn, the resume and GitHub: 
 
 My path (experience, qualifications and events) lives on the sister site, [carreira](https://github.com/OtavioFelix-in/carreira).
 
-The projects are built with AI (Claude Code) and also by coding. The site shows the idea, the decisions, the testing and the publishing, which are my part.
+The site shows each project's idea, the decisions, the testing and the publishing, which are my part.
 
 > The site opens in Portuguese. The **EN** button in the header switches the whole page to English.
 
@@ -52,7 +52,7 @@ The projects are built with AI (Claude Code) and also by coding. The site shows 
 
 | Page | What's in it |
 |---|---|
-| **Home** | introduction, featured projects with an animated cover and an invitation to talk |
+| **Home** | introduction with an "Open to internships and junior roles" badge, the latest project featured, three projects with an animated cover and contact cards (email, LinkedIn, resume and a shortcut to the career site) |
 | **Projects** | every project with a cover, a filter by type (apps, learning sites, AI tools, university) and the ones without their own page (SCPTI, Emergency Room Care and Diagnóstico-PC, the latest) |
 | **One page per project** | Prumo, Commit English, Meu Bolso, Studify, Off Pilot, Mentes do Software and BolsoEstágio: the idea, what it does, how it works inside and how it was made |
 | **Contact** | email, LinkedIn, GitHub and resume as PDF (Portuguese and English) |
@@ -88,7 +88,7 @@ The themes live in `css/temas.css` (the shared rules and one block per project).
 
 ## Design
 
-One brand across the site: beige and brown, with **one** accent. Hierarchy through weight and space, not decoration; no invented numbers or testimonials.
+One brand across the site: beige and brown, with **one** accent. Hierarchy through weight and space, not decoration.
 
 | | Color |
 |---|---|

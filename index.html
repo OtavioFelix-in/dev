@@ -66,6 +66,7 @@
         <p class="apresentacao-sobretitulo">Paulínia · SP</p>
         <h1>Otávio Felix da Silva</h1>
         <p class="apresentacao-cargo" data-en="Information Systems student · Ideas that go live">Estudante de Sistemas de Informação · Ideias que viram projeto no ar</p>
+        <p class="apresentacao-status"><span class="ponto" aria-hidden="true"></span><span data-en="Open to internships and junior roles">Aberto a estágio e vaga júnior</span></p>
         <p class="apresentacao-frase" data-en="I come up with the idea, decide how each thing works, test it and publish it. I build apps, sites that teach and tools that make AI work better. I study at PUC-Campinas and live in Paulínia.">
           Eu tenho a ideia, decido como cada coisa funciona, testo e publico. Construo apps, sites que ensinam e ferramentas que fazem a IA
           trabalhar melhor. Estudo na PUC-Campinas e moro em Paulínia.
@@ -81,37 +82,26 @@
   </section>
 
   <!--HOME:inicio-->
-
   <!-- PROJETOS EM DESTAQUE (gerado por ferramentas/gerar-projetos.mjs) -->
   <section class="secao" id="projetos-destaque">
     <p class="secao-sobretitulo" data-en="Projects">Projetos</p>
     <h2 class="secao-titulo" data-en="What I've been building">O que venho construindo</h2>
+<!--DESTAQUE:inicio-->
+    <article class="destaque-projeto">
+      <a class="destaque-capa" href="https://github.com/OtavioFelix-in/Diagnostico-PC" target="_blank" rel="noopener" aria-label="Diagnóstico-PC">
+        <video class="capa-video" src="assets/projetos/diagnostico-pc.mp4?v=1797265212" poster="assets/projetos/diagnostico-pc.jpg?v=1797265212" muted loop playsinline preload="none" aria-hidden="true" width="1000" height="625"></video>
+      </a>
+      <div class="destaque-corpo">
+        <div class="cartao-projeto-info"><span class="cartao-status no-ar" data-en="Latest project">Último projeto</span><span class="cartao-projeto-categoria" data-en="Tech support">Suporte técnico</span></div>
+        <h3 data-en="Diagnóstico-PC">Diagnóstico-PC</h3>
+        <p data-en="A script that inventories a Windows PC and scores 8 areas from 0 to 100, with a list of what to fix first. Read-only: it changes nothing.">Script que faz o inventário de um PC Windows e dá nota de 0 a 100 em 8 áreas, com a lista do que fazer primeiro. Só lê, não altera nada.</p>
+        <div class="cartao-tags"><span>PowerShell</span><span>Windows</span></div>
+        <div class="cartao-links"><a href="https://github.com/OtavioFelix-in/Diagnostico-PC" target="_blank" rel="noopener" class="cartao-link" data-en="View on GitHub">Ver no GitHub</a></div>
+      </div>
+    </article>
+<!--DESTAQUE:fim-->
     <div class="grade-projetos">
 <!--PROJETOS:inicio-->
-      <article class="cartao-projeto" data-categoria="ensino">
-        <a class="cartao-projeto-capa" href="projetos/prumo.html" aria-label="Prumo">
-          <video class="capa-video" src="assets/projetos/prumo.mp4?v=1797265212" poster="assets/projetos/prumo.jpg?v=1797265212" muted loop playsinline preload="none" aria-hidden="true" width="1000" height="625"></video>
-        </a>
-        <div class="cartao-projeto-corpo">
-          <div class="cartao-projeto-info"><span class="cartao-status no-ar" data-en="Live">No ar</span><span class="cartao-projeto-categoria" data-en="Learning sites">Sites que ensinam</span></div>
-          <h3><a href="projetos/prumo.html">Prumo</a></h3>
-          <p data-en="Physics I you can play with: nine Mechanics lessons with a simulation, a graph and the step-by-step math.">Física I que você mexe: nove lições de Mecânica com simulação, gráfico e a conta passo a passo.</p>
-          <div class="cartao-tags"><span>JavaScript</span><span>Three.js</span><span>SVG</span></div>
-          <a class="cartao-link cartao-projeto-mais" href="projetos/prumo.html" data-en="How it works →">Como funciona →</a>
-        </div>
-      </article>
-      <article class="cartao-projeto" data-categoria="ensino">
-        <a class="cartao-projeto-capa" href="projetos/commit-english.html" aria-label="Commit English">
-          <video class="capa-video" src="assets/projetos/commit-english.mp4?v=1797265212" poster="assets/projetos/commit-english.jpg?v=1797265212" muted loop playsinline preload="none" aria-hidden="true" width="1000" height="625"></video>
-        </a>
-        <div class="cartao-projeto-corpo">
-          <div class="cartao-projeto-info"><span class="cartao-status" data-en="In progress">Em construção</span><span class="cartao-projeto-categoria" data-en="Learning sites">Sites que ensinam</span></div>
-          <h3><a href="projetos/commit-english.html">Commit English</a></h3>
-          <p data-en="English from zero for people who code, with corrections shown as a commit diff.">Inglês do zero para quem programa, com a correção aparecendo como um diff de commit.</p>
-          <div class="cartao-tags"><span>JavaScript</span><span>Three.js</span><span>Piper (voz neural)</span><span>GitHub Actions</span></div>
-          <a class="cartao-link cartao-projeto-mais" href="projetos/commit-english.html" data-en="How it works →">Como funciona →</a>
-        </div>
-      </article>
       <article class="cartao-projeto" data-categoria="apps">
         <a class="cartao-projeto-capa" href="projetos/meu-bolso.html" aria-label="Meu Bolso">
           <video class="capa-video" src="assets/projetos/meu-bolso.mp4?v=1797265212" poster="assets/projetos/meu-bolso.jpg?v=1797265212" muted loop playsinline preload="none" aria-hidden="true" width="1000" height="625"></video>
@@ -122,18 +112,6 @@
           <p data-en="A 100% offline personal finance app: fixed bills, credit cards, installments and monthly closing.">App de finanças pessoais 100% offline: contas fixas, cartões, parcelas e fechamento de mês.</p>
           <div class="cartao-tags"><span>React Native</span><span>Expo</span><span>SQLite</span><span>Android</span></div>
           <a class="cartao-link cartao-projeto-mais" href="projetos/meu-bolso.html" data-en="How it works →">Como funciona →</a>
-        </div>
-      </article>
-      <article class="cartao-projeto" data-categoria="apps">
-        <a class="cartao-projeto-capa" href="projetos/studify.html" aria-label="Studify">
-          <video class="capa-video" src="assets/projetos/studify.mp4?v=1797265212" poster="assets/projetos/studify.jpg?v=1797265212" muted loop playsinline preload="none" aria-hidden="true" width="1000" height="625"></video>
-        </a>
-        <div class="cartao-projeto-corpo">
-          <div class="cartao-projeto-info"><span class="cartao-status" data-en="In development">Em desenvolvimento</span><span class="cartao-projeto-categoria" data-en="Apps">Apps</span></div>
-          <h3><a href="projetos/studify.html">Studify</a></h3>
-          <p data-en="A study planner for Android: exams, assignments and deadlines in one place, with reminders and Pomodoro.">Agenda de estudos para Android: provas, trabalhos e prazos num lugar só, com lembretes e Pomodoro.</p>
-          <div class="cartao-tags"><span>React Native</span><span>Expo</span><span>SQLite</span><span>Supabase</span></div>
-          <a class="cartao-link cartao-projeto-mais" href="projetos/studify.html" data-en="How it works →">Como funciona →</a>
         </div>
       </article>
       <article class="cartao-projeto" data-categoria="ia">
@@ -149,15 +127,15 @@
         </div>
       </article>
       <article class="cartao-projeto" data-categoria="ensino">
-        <a class="cartao-projeto-capa" href="projetos/mentes-do-software.html" aria-label="Mentes do Software">
-          <video class="capa-video" src="assets/projetos/mentes-do-software.mp4?v=1797265212" poster="assets/projetos/mentes-do-software.jpg?v=1797265212" muted loop playsinline preload="none" aria-hidden="true" width="1000" height="625"></video>
+        <a class="cartao-projeto-capa" href="projetos/prumo.html" aria-label="Prumo">
+          <video class="capa-video" src="assets/projetos/prumo.mp4?v=1797265212" poster="assets/projetos/prumo.jpg?v=1797265212" muted loop playsinline preload="none" aria-hidden="true" width="1000" height="625"></video>
         </a>
         <div class="cartao-projeto-corpo">
-          <div class="cartao-projeto-info"><span class="cartao-status no-ar" data-en="Published">Publicado</span><span class="cartao-projeto-categoria" data-en="Learning sites">Sites que ensinam</span></div>
-          <h3><a href="projetos/mentes-do-software.html">Mentes do Software</a></h3>
-          <p data-en="An HTML magazine on ten schools of thought in software design.">Revista em HTML sobre dez escolas de pensamento do design de software.</p>
-          <div class="cartao-tags"><span>HTML</span><span>CSS</span><span>SVG</span></div>
-          <a class="cartao-link cartao-projeto-mais" href="projetos/mentes-do-software.html" data-en="How it works →">Como funciona →</a>
+          <div class="cartao-projeto-info"><span class="cartao-status no-ar" data-en="Live">No ar</span><span class="cartao-projeto-categoria" data-en="Learning sites">Sites que ensinam</span></div>
+          <h3><a href="projetos/prumo.html">Prumo</a></h3>
+          <p data-en="Physics I you can play with: nine Mechanics lessons with a simulation, a graph and the step-by-step math.">Física I que você mexe: nove lições de Mecânica com simulação, gráfico e a conta passo a passo.</p>
+          <div class="cartao-tags"><span>JavaScript</span><span>Three.js</span><span>SVG</span></div>
+          <a class="cartao-link cartao-projeto-mais" href="projetos/prumo.html" data-en="How it works →">Como funciona →</a>
         </div>
       </article>
 <!--PROJETOS:fim-->
@@ -168,13 +146,29 @@
   <section class="secao secao-chamada" id="contato-final">
     <h2 class="secao-titulo" data-en="Got an idea? Let's build it together">Tem uma ideia? Vamos construir junto</h2>
     <p class="secao-nota" data-en="To talk about a project, give feedback or an opportunity (I'm also open to internships and junior roles), send me an email.">Para conversar sobre um projeto, dar um feedback ou uma oportunidade (também estou aberto a estágio e vaga júnior), me escreva.</p>
-    <div class="apresentacao-acoes">
-      <a class="botao botao-principal" href="mailto:otavio.felix433@gmail.com" data-en="Send an email">Enviar e-mail</a>
-      <a class="botao botao-vazado" href="https://www.linkedin.com/in/otaviofelix" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="botao botao-vazado" href="assets/curriculo-otavio-felix.pdf" download data-en="Resume (PDF)">Currículo (PDF)</a>
+    <div class="contato-grade">
+      <a class="contato-item" href="mailto:otavio.felix433@gmail.com">
+        <span class="contato-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <span class="contato-texto"><span class="contato-rotulo" data-en="Email">E-mail</span><span class="contato-valor" data-en="otavio.felix433@gmail.com">otavio.felix433@gmail.com</span></span>
+        <span class="contato-seta" aria-hidden="true">↗</span>
+      </a>
+      <a class="contato-item" href="https://www.linkedin.com/in/otaviofelix" target="_blank" rel="noopener">
+        <span class="contato-icone"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.6v1.64h.05c.5-.95 1.73-1.95 3.56-1.95 3.81 0 4.52 2.5 4.52 5.76V21h-4v-5.9c0-1.4-.03-3.2-1.95-3.2-1.96 0-2.26 1.53-2.26 3.1V21h-4V9Z"/></svg></span>
+        <span class="contato-texto"><span class="contato-rotulo" data-en="LinkedIn">LinkedIn</span><span class="contato-valor" data-en="linkedin.com/in/otaviofelix">linkedin.com/in/otaviofelix</span></span>
+        <span class="contato-seta" aria-hidden="true">↗</span>
+      </a>
+      <a class="contato-item" href="assets/curriculo-otavio-felix.pdf" download>
+        <span class="contato-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 14h6M9 17h4"/></svg></span>
+        <span class="contato-texto"><span class="contato-rotulo" data-en="PDF">PDF</span><span class="contato-valor" data-en="Resume">Currículo</span></span>
+        <span class="contato-seta" aria-hidden="true">↓</span>
+      </a>
+      <a class="contato-item" href="https://otaviofelix-in.github.io/carreira/" target="_blank" rel="noopener">
+        <span class="contato-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+        <span class="contato-texto"><span class="contato-rotulo" data-en="Career">Carreira</span><span class="contato-valor" data-en="My career path">Minha trajetória</span></span>
+        <span class="contato-seta" aria-hidden="true">↗</span>
+      </a>
     </div>
   </section>
-
 <!--HOME:fim-->
 
 </main>
